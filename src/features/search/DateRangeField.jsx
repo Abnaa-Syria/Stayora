@@ -15,14 +15,24 @@ import { fieldBoxClass } from './fieldBoxClass'
 
 const MAX_NIGHTS = 30
 
-/** Check-in / check-out picker. `value`: { checkIn, checkOut } as ISO dates or ''. */
-export function DateRangeField({ id, value, onChange, tone = 'glass', panelClassName }) {
+/**
+ * Check-in / check-out picker. `value`: { checkIn, checkOut } as ISO dates or ''.
+ * onChange receives complete ranges only (or both empty): a check-in waiting for its check-out
+ * stays inside the field, so parents that keep dates in the URL never see half a range.
+ */
+export function DateRangeField({ id, value: committed, onChange, tone = 'glass', panelClassName }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   const rootRef = useRef(null)
   const [open, setOpen] = useState(false)
+  // A check-in picked while the check-out is still open; dropped if the panel closes first.
+  const [draft, setDraft] = useState(null)
+  const value = draft ?? committed
   const twoMonths = useMediaQuery('(min-width: 768px)')
-  const close = useCallback(() => setOpen(false), [])
+  const close = useCallback(() => {
+    setOpen(false)
+    setDraft(null)
+  }, [])
   useDismiss(rootRef, open, close)
 
   const [today] = useState(() => startOfToday())
@@ -40,8 +50,19 @@ export function DateRangeField({ id, value, onChange, tone = 'glass', panelClass
   const onSelect = (range) => {
     const checkIn = range?.from ? toIsoDate(range.from) : ''
     const checkOut = range?.to && range.to > range.from ? toIsoDate(range.to) : ''
-    onChange({ checkIn, checkOut })
-    if (checkIn && checkOut) setOpen(false)
+    if (checkIn && checkOut) {
+      onChange({ checkIn, checkOut })
+      close()
+    } else if (checkIn) {
+      setDraft({ checkIn, checkOut: '' })
+    } else {
+      clear()
+    }
+  }
+
+  const clear = () => {
+    setDraft(null)
+    onChange({ checkIn: '', checkOut: '' })
   }
 
   return (
@@ -51,7 +72,7 @@ export function DateRangeField({ id, value, onChange, tone = 'glass', panelClass
         type="button"
         aria-haspopup="dialog"
         aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => (open ? close() : setOpen(true))}
         className={cn(fieldBoxClass(tone), 'truncate')}
       >
         <span className={cn('truncate', !text && (tone === 'glass' ? 'text-white/90' : 'text-subtle'))}>
@@ -82,7 +103,7 @@ export function DateRangeField({ id, value, onChange, tone = 'glass', panelClass
             </span>
             <div className="flex gap-2">
               {value.checkIn && (
-                <Button variant="ghost" size="sm" onClick={() => onChange({ checkIn: '', checkOut: '' })}>
+                <Button variant="ghost" size="sm" onClick={clear}>
                   {t('common.clear')}
                 </Button>
               )}
