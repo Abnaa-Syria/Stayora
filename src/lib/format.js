@@ -19,10 +19,13 @@ export function formatMoney(amountUsd, { currency = 'USD', lang = 'en', signed =
   const text = new Intl.NumberFormat(localeOf(lang), {
     style: 'currency',
     currency,
-    currencyDisplay: 'symbol',
+    currencyDisplay: 'narrowSymbol',
     minimumFractionDigits: whole ? 0 : 2,
     maximumFractionDigits: whole ? 0 : 2,
-  }).format(Math.abs(value))
+  })
+    .format(Math.abs(value))
+    // Arabic writes "US$", which the bidi algorithm shows as "$US" in RTL text.
+    .replace('US$', '$')
   if (value < 0) return `−${text}`
   return signed && value > 0 ? `+${text}` : text
 }

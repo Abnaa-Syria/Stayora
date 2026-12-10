@@ -24,8 +24,12 @@ export const router = createBrowserRouter([
     children: [
       heroPage('/', 'pages.home', () => import('@/pages/HomePage')),
       heroPage('/destinations', 'pages.destinations', () => import('@/pages/DestinationsPage')),
-      page('/hotels', 'pages.hotels'),
-      page('/hotels/:hotelId', 'pages.hotelDetails'),
+      heroPage('/hotels', 'pages.hotels', () => import('@/pages/HotelsPage')),
+      {
+        path: '/hotels/:hotelId',
+        handle: { title: 'pages.hotelDetails', dynamicTitle: true },
+        lazy: { Component: async () => (await import('@/pages/HotelDetailsPage')).default },
+      },
       page('/offers', 'pages.offers'),
       page('/about', 'pages.about'),
       page('/contact', 'pages.contact'),

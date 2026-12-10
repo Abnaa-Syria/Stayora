@@ -50,7 +50,15 @@ const SEED = [
   ['White Sands Resort', 'منتجع الرمال البيضاء', 'el-alamein', 5],
 ]
 
-const AMENITIES = ['wifi', 'pool', 'restaurant', 'parking', 'gym', 'spa', 'bar', 'beach', 'airportShuttle', 'familyRooms']
+const AMENITIES = ['wifi', 'pool', 'breakfast', 'restaurant', 'parking', 'gym', 'spa', 'bar', 'beach', 'airportShuttle', 'familyRooms']
+
+/** Property type from the name, so filters and names agree. */
+function typeOf(name) {
+  if (/Resort|Retreat/.test(name)) return 'resort'
+  if (/Lodge|Camp|Inn/.test(name)) return 'lodge'
+  if (/Suites|Stay/.test(name)) return 'apartment'
+  return 'hotel'
+}
 
 const ROOM_TYPES = [
   { key: 'standard', name: { en: 'Standard Room', ar: 'غرفة قياسية' }, factor: 1, guests: 2, size: 26, bed: 'queen' },
@@ -61,7 +69,8 @@ const ROOM_TYPES = [
 
 /** Small deterministic PRNG so the mock data is the same on every load. */
 function rng(seed) {
-  let s = seed
+  // Spread small seeds out; their first values would otherwise all be near 0.
+  let s = (seed * 48271) % 2147483647
   return () => {
     s = (s * 16807) % 2147483647
     return (s - 1) / 2147483646
@@ -96,17 +105,24 @@ export const hotels = SEED.map(([en, ar, destination, stars], i) => {
     reviewCount: 40 + Math.floor(r() * 900),
     cover: COVERS[i % COVERS.length],
     gallery: [COVERS[i % COVERS.length], ...ROOMS.slice(i % 3, (i % 3) + 4), COVERS[(i + 3) % COVERS.length]],
-    amenities: AMENITIES.filter(() => r() > 0.35),
+    type: typeOf(en),
+    amenities: ['wifi', ...AMENITIES.slice(1).filter(() => r() > 0.4)],
+    checkIn: '14:00',
+    checkOut: '12:00',
     rooms,
     discountPercent: discount,
     recommended: i % 3 === 0,
   }
 })
 
+/** Nightly price of a room after the hotel's deal discount. The card, details and checkout all use this. */
+export function roomPrice(hotel, room) {
+  return hotel.discountPercent ? Math.round(room.pricePerNight * (1 - hotel.discountPercent / 100)) : room.pricePerNight
+}
+
 /** Lowest nightly price across the hotel's rooms, after the deal discount. */
 export function minPriceOf(hotel) {
-  const min = Math.min(...hotel.rooms.map((room) => room.pricePerNight))
-  return hotel.discountPercent ? Math.round(min * (1 - hotel.discountPercent / 100)) : min
+  return Math.min(...hotel.rooms.map((room) => roomPrice(hotel, room)))
 }
 
 export function originalMinPriceOf(hotel) {

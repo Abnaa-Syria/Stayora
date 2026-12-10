@@ -85,7 +85,9 @@
     "previous": "السابق",
     "next": "التالي",
     "clear": "مسح",
-    "done": "تم"
+    "done": "تم",
+    "close": "إغلاق",
+    "breadcrumb": "مسار التنقل"
   },
   "search": {
     "where": "إلى أين تذهب؟",
@@ -151,7 +153,33 @@
     "from": "يبدأ من",
     "perNight": "لليلة",
     "viewDetails": "عرض التفاصيل",
-    "viewDetailsOf": "عرض تفاصيل {{name}}"
+    "viewDetailsOf": "عرض تفاصيل {{name}}",
+    "topRated": "الأعلى تقييمًا",
+    "night": "ليلة",
+    "reviews_zero": "لا تقييمات",
+    "reviews_one": "تقييم واحد",
+    "reviews_two": "تقييمان",
+    "reviews_few": "{{count}} تقييمات",
+    "reviews_many": "{{count}} تقييمًا",
+    "reviews_other": "{{count}} تقييم",
+    "upToGuests_zero": "حتى {{count}} نزيل",
+    "upToGuests_one": "نزيل واحد",
+    "upToGuests_two": "حتى نزيلين",
+    "upToGuests_few": "حتى {{count}} نزلاء",
+    "upToGuests_many": "حتى {{count}} نزيلًا",
+    "upToGuests_other": "حتى {{count}} نزيل",
+    "totalFor_zero": "الإجمالي {{price}}",
+    "totalFor_one": "الإجمالي {{price}} لليلة واحدة",
+    "totalFor_two": "الإجمالي {{price}} لليلتين",
+    "totalFor_few": "الإجمالي {{price}} لـ {{count}} ليالٍ",
+    "totalFor_many": "الإجمالي {{price}} لـ {{count}} ليلة",
+    "totalFor_other": "الإجمالي {{price}} لـ {{count}} ليلة",
+    "starClass_zero": "فندق {{count}} نجوم",
+    "starClass_one": "فندق نجمة واحدة",
+    "starClass_two": "فندق نجمتين",
+    "starClass_few": "فندق {{count}} نجوم",
+    "starClass_many": "فندق {{count}} نجمة",
+    "starClass_other": "فندق {{count}} نجمة"
   },
   "home": {
     "hero": {
@@ -274,5 +302,177 @@
       "nature": "هروب إلى الطبيعة",
       "cultural": "رحلات ثقافية"
     }
+  },
+  "filters": {
+    "title": "تصفية النتائج",
+    "reset": "مسح الكل",
+    "price": "نطاق السعر (لليلة)",
+    "minPrice": "أقل سعر",
+    "maxPrice": "أعلى سعر",
+    "propertyType": "نوع مكان الإقامة",
+    "stars": "تصنيف النجوم",
+    "starCount_zero": "{{count}} نجوم",
+    "starCount_one": "نجمة واحدة",
+    "starCount_two": "نجمتان",
+    "starCount_few": "{{count}} نجوم",
+    "starCount_many": "{{count}} نجمة",
+    "starCount_other": "{{count}} نجمة",
+    "amenities": "المرافق",
+    "apply": "تطبيق الفلاتر"
+  },
+  "propertyTypes": {
+    "hotel": "فندق",
+    "resort": "منتجع",
+    "lodge": "نُزل ومخيم",
+    "apartment": "فندق شقق"
+  },
+  "amenities": {
+    "wifi": "واي فاي مجاني",
+    "pool": "مسبح",
+    "breakfast": "الإفطار مشمول",
+    "restaurant": "مطعم",
+    "parking": "موقف سيارات",
+    "gym": "صالة رياضية",
+    "spa": "سبا",
+    "bar": "بار",
+    "beach": "وصول إلى الشاطئ",
+    "airportShuttle": "توصيل من المطار",
+    "familyRooms": "غرف عائلية",
+    "freeCancellation": "إلغاء مجاني"
+  },
+  "sort": {
+    "label": "ترتيب حسب",
+    "recommended": "الموصى بها",
+    "priceAsc": "السعر: من الأقل للأعلى",
+    "priceDesc": "السعر: من الأعلى للأقل",
+    "rating": "تقييم النزلاء"
+  },
+  "pagination": {
+    "label": "صفحات النتائج",
+    "page": "صفحة {{number}}"
+  },
+  "hotelsPage": {
+    "eyebrow": "اعثر على إقامتك المثالية",
+    "title": "فنادق في كل أنحاء مصر",
+    "subtitle": "اكتشف أماكن مذهلة وإقامات لا تُنسى.",
+    "count_zero": "لا توجد أماكن إقامة",
+    "count_one": "مكان إقامة واحد",
+    "count_two": "مكانا إقامة",
+    "count_few": "{{formatted}} أماكن إقامة",
+    "count_many": "{{formatted}} مكان إقامة",
+    "count_other": "{{formatted}} مكان إقامة",
+    "countIn_zero": "لا توجد أماكن إقامة في {{place}}",
+    "countIn_one": "مكان إقامة واحد في {{place}}",
+    "countIn_two": "مكانا إقامة في {{place}}",
+    "countIn_few": "{{formatted}} أماكن إقامة في {{place}}",
+    "countIn_many": "{{formatted}} مكان إقامة في {{place}}",
+    "countIn_other": "{{formatted}} مكان إقامة في {{place}}",
+    "loading": "نبحث عن الفنادق…",
+    "emptyTitle": "لا توجد فنادق مطابقة لبحثك",
+    "emptyText": "جرّب إزالة بعض الفلاتر أو تغيير نطاق السعر أو البحث عن وجهة أخرى.",
+    "allHotels": "عرض كل الفنادق"
+  },
+  "gallery": {
+    "open": "فتح الصورة {{number}} لـ {{name}}",
+    "all_zero": "لا صور",
+    "all_one": "صورة واحدة",
+    "all_two": "صورتان",
+    "all_few": "{{count}} صور",
+    "all_many": "{{count}} صورة",
+    "all_other": "{{count}} صورة",
+    "title": "صور {{name}}",
+    "position": "{{current}} / {{total}}",
+    "photoOf": "الصورة {{number}} لـ {{name}}"
+  },
+  "booking": {
+    "dates": "الوصول — المغادرة",
+    "roomType": "نوع الغرفة",
+    "guests": "النزلاء",
+    "priceLine": "{{price}} × {{nights}} × {{rooms}}",
+    "taxesLater": "تُضاف الضرائب والرسوم في صفحة الدفع.",
+    "bookNow": "احجز الآن",
+    "problems": {
+      "dates": "اختر تاريخي الوصول والمغادرة أولًا.",
+      "capacity_zero": "هذه الغرفة تتسع لـ {{count}} نزلاء في الغرفة. أضف غرفة أو اختر غرفة أكبر.",
+      "capacity_one": "هذه الغرفة تتسع لنزيل واحد. أضف غرفة أو اختر غرفة أكبر.",
+      "capacity_two": "هذه الغرفة تتسع لنزيلين في الغرفة. أضف غرفة أو اختر غرفة أكبر.",
+      "capacity_few": "هذه الغرفة تتسع لـ {{count}} نزلاء في الغرفة. أضف غرفة أو اختر غرفة أكبر.",
+      "capacity_many": "هذه الغرفة تتسع لـ {{count}} نزيلًا في الغرفة. أضف غرفة أو اختر غرفة أكبر.",
+      "capacity_other": "هذه الغرفة تتسع لـ {{count}} نزيل في الغرفة. أضف غرفة أو اختر غرفة أكبر.",
+      "availability": "متبقٍ {{available}} فقط من هذه الغرفة. قلّل عدد الغرف أو اختر غرفة أخرى."
+    },
+    "freeCancelUntil": "إلغاء مجاني حتى {{date}}",
+    "freeCancelHours_zero": "إلغاء مجاني",
+    "freeCancelHours_one": "إلغاء مجاني حتى ساعة قبل الوصول",
+    "freeCancelHours_two": "إلغاء مجاني حتى ساعتين قبل الوصول",
+    "freeCancelHours_few": "إلغاء مجاني حتى {{count}} ساعات قبل الوصول",
+    "freeCancelHours_many": "إلغاء مجاني حتى {{count}} ساعة قبل الوصول",
+    "freeCancelHours_other": "إلغاء مجاني حتى {{count}} ساعة قبل الوصول",
+    "nonRefundable": "غير قابل للاسترداد",
+    "payAtProperty": "لا دفع اليوم. ادفع عند الإقامة."
+  },
+  "room": {
+    "guests_zero": "{{count}} نزيل",
+    "guests_one": "نزيل واحد",
+    "guests_two": "نزيلان",
+    "guests_few": "{{count}} نزلاء",
+    "guests_many": "{{count}} نزيلًا",
+    "guests_other": "{{count}} نزيل",
+    "beds": {
+      "queen": "سرير كوين",
+      "king": "سرير كينج",
+      "twoQueens": "سريران كوين"
+    },
+    "m2": "م²",
+    "select": "اختيار",
+    "selected": "تم الاختيار",
+    "selectName": "اختيار {{name}}"
+  },
+  "reviews": {
+    "words": {
+      "exceptional": "استثنائي",
+      "excellent": "ممتاز",
+      "veryGood": "جيد جدًا",
+      "good": "جيد"
+    },
+    "scores": {
+      "cleanliness": "النظافة",
+      "location": "الموقع",
+      "service": "الخدمة",
+      "value": "القيمة مقابل السعر"
+    },
+    "sampleNote": "تقييمات تجريبية للعرض.",
+    "showLess": "عرض تقييمات أقل",
+    "showAll": "عرض كل التقييمات ({{count}})"
+  },
+  "hotelPage": {
+    "sections": "أقسام الفندق",
+    "tabs": {
+      "overview": "نظرة عامة",
+      "rooms": "الغرف",
+      "about": "عن الفندق",
+      "reviews": "التقييمات"
+    },
+    "description": "الوصف",
+    "learnMore": "اعرف المزيد",
+    "showLess": "عرض أقل",
+    "checkInFrom": "تسجيل الوصول من {{time}}",
+    "checkOutUntil": "تسجيل المغادرة حتى {{time}}",
+    "cancelPolicy_zero": "إلغاء مجاني على غرف مختارة",
+    "cancelPolicy_one": "إلغاء مجاني حتى ساعة قبل الوصول على غرف مختارة",
+    "cancelPolicy_two": "إلغاء مجاني حتى ساعتين قبل الوصول على غرف مختارة",
+    "cancelPolicy_few": "إلغاء مجاني حتى {{count}} ساعات قبل الوصول على غرف مختارة",
+    "cancelPolicy_many": "إلغاء مجاني حتى {{count}} ساعة قبل الوصول على غرف مختارة",
+    "cancelPolicy_other": "إلغاء مجاني حتى {{count}} ساعة قبل الوصول على غرف مختارة",
+    "payLaterPolicy": "الدفع في الفندق متاح على غرف مختارة",
+    "facilities": "المرافق",
+    "roomsTitle": "الغرف والأجنحة",
+    "roomsText": "اختر الغرفة التي تناسب رحلتك",
+    "reviewsTitle": "تقييمات النزلاء",
+    "similarEyebrow": "اقتراحات لك",
+    "similarTitle": "فنادق <hl>مشابهة</hl>",
+    "similarText": "إقامات قريبة أو بطابع مشابه",
+    "notFoundTitle": "لم نجد هذا الفندق",
+    "notFoundText": "ربما تمت إزالته، أو الرابط غير مكتمل."
   }
 }

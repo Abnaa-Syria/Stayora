@@ -2,7 +2,8 @@ import { delay, http, HttpResponse } from 'msw'
 import { API_URL } from '@/lib/api'
 import { HOTELS_PAGE_SIZE } from '@/lib/config'
 import { destinations } from './data/destinations'
-import { hotels, minPriceOf, originalMinPriceOf } from './data/hotels'
+import { hotels, minPriceOf, originalMinPriceOf, roomPrice } from './data/hotels'
+import { reviewsFor, scoresFor } from './data/reviews'
 import { testimonials } from './data/testimonials'
 
 const url = (path) => `${API_URL}${path}`
@@ -43,8 +44,50 @@ function hotelCard(h) {
     discountPercent: h.discountPercent,
     roomsLeft: h.rooms.reduce((sum, r) => sum + r.available, 0),
     amenities: h.amenities,
+    type: h.type,
+    maxGuests: Math.max(...h.rooms.map((r) => r.maxGuests)),
+    freeCancellation: h.rooms.some((r) => r.freeCancellationHours),
   }
 }
+
+const TYPE_WORDS = {
+  hotel: { en: 'hotel', ar: 'فندق' },
+  resort: { en: 'resort', ar: 'منتجع' },
+  lodge: { en: 'lodge', ar: 'نُزل' },
+  apartment: { en: 'apartment hotel', ar: 'فندق شقق' },
+}
+
+function hotelDetails(h, index) {
+  const d = destinationBySlug[h.destination]
+  const byPrice = [...h.rooms].sort((a, b) => a.pricePerNight - b.pricePerNight)
+  const first = byPrice[0].name
+  const last = byPrice.at(-1).name
+  return {
+    ...hotelCard(h),
+    gallery: h.gallery,
+    checkIn: h.checkIn,
+    checkOut: h.checkOut,
+    description: {
+      en: `${h.name.en} is a ${h.stars}-star ${TYPE_WORDS[h.type].en} in ${d.name.en}, ${d.country.en}. It offers ${h.rooms.length} room types, from the ${first.en} to the ${last.en}, with check-in from ${h.checkIn} and check-out until ${h.checkOut}. Guests rate it ${h.rating} out of 5 across ${h.reviewCount} reviews.`,
+      ar: `${h.name.ar} ${TYPE_WORDS[h.type].ar} من فئة ${h.stars} نجوم في ${d.name.ar}، ${d.country.ar}. يضم ${h.rooms.length} أنواع من الغرف، من ${first.ar} إلى ${last.ar}، وتسجيل الوصول من الساعة ${h.checkIn} والمغادرة حتى ${h.checkOut}. يقيّمه النزلاء بـ ${h.rating} من 5 في ${h.reviewCount} تقييمًا.`,
+    },
+    rooms: h.rooms.map((r) => ({ ...r, price: roomPrice(h, r), originalPrice: h.discountPercent ? r.pricePerNight : null })),
+    scores: scoresFor(h),
+    reviews: reviewsFor(h, index),
+  }
+}
+
+/** Amenity filters; freeCancellation is a room policy, not an amenity. */
+function hasFeature(h, key) {
+  if (key === 'freeCancellation') return h.rooms.some((r) => r.freeCancellationHours)
+  return h.amenities.includes(key)
+}
+
+const count = (list, keyOf) =>
+  list.reduce((acc, h) => {
+    for (const k of [keyOf(h)].flat()) acc[k] = (acc[k] ?? 0) + 1
+    return acc
+  }, {})
 
 const SORTS = {
   recommended: (a, b) => b.rating * Math.log(b.reviewCount) - a.rating * Math.log(a.reviewCount),
@@ -83,19 +126,28 @@ export const handlers = [
     await latency()
     const p = new URL(request.url).searchParams
     const q = (p.get('q') ?? '').trim().toLowerCase()
-    const stars = p.get('stars')?.split(',').map(Number)
+    const stars = p.get('stars')?.split(',').filter(Boolean).map(Number)
+    const types = p.get('type')?.split(',').filter(Boolean)
+    const features = p.get('amenities')?.split(',').filter(Boolean)
     const minPrice = Number(p.get('minPrice')) || 0
     const maxPrice = Number(p.get('maxPrice')) || Infinity
     const tag = p.get('tag')
     const destination = p.get('destination')
     const category = p.get('category')
 
-    let list = hotels.filter((h) => {
-      const price = minPriceOf(h)
+    // Facet counts use the place filters only, so they stay put while the visitor ticks boxes.
+    const inPlace = hotels.filter((h) => {
       if (destination && h.destination !== destination) return false
       if (category && !destinationBySlug[h.destination].categories.includes(category)) return false
       if (q && !matches(h.name, q) && !matches(destinationBySlug[h.destination].name, q)) return false
+      return true
+    })
+
+    let list = inPlace.filter((h) => {
+      const price = minPriceOf(h)
       if (stars?.length && !stars.includes(h.stars)) return false
+      if (types?.length && !types.includes(h.type)) return false
+      if (features?.length && !features.every((f) => hasFeature(h, f))) return false
       if (price < minPrice || price > maxPrice) return false
       if (tag === 'deals' && !h.discountPercent) return false
       if (tag === 'recommended' && !h.recommended) return false
@@ -110,7 +162,30 @@ export const handlers = [
       total: list.length,
       page,
       pageSize,
+      facets: {
+        types: count(inPlace, (h) => h.type),
+        stars: count(inPlace, (h) => h.stars),
+        amenities: count(inPlace, (h) => [...h.amenities, ...(hasFeature(h, 'freeCancellation') ? ['freeCancellation'] : [])]),
+      },
     })
+  }),
+
+  http.get(url('/hotels/:id'), async ({ params }) => {
+    await latency()
+    const index = hotels.findIndex((h) => h.id === params.id)
+    if (index < 0) return HttpResponse.json({ message: 'Hotel not found' }, { status: 404 })
+    return HttpResponse.json(hotelDetails(hotels[index], index))
+  }),
+
+  // Same destination first, then hotels in destinations of the same kind.
+  http.get(url('/hotels/:id/similar'), async ({ params }) => {
+    await latency()
+    const hotel = hotels.find((h) => h.id === params.id)
+    if (!hotel) return HttpResponse.json([], { status: 404 })
+    const kinds = destinationBySlug[hotel.destination].categories
+    const score = (h) => (h.destination === hotel.destination ? 2 : 0) + (destinationBySlug[h.destination].categories.some((c) => kinds.includes(c)) ? 1 : 0)
+    const list = hotels.filter((h) => h.id !== hotel.id).sort((a, b) => score(b) - score(a) || b.rating - a.rating)
+    return HttpResponse.json(list.slice(0, 8).map(hotelCard))
   }),
 
   http.get(url('/testimonials'), async () => {

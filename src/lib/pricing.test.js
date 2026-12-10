@@ -51,3 +51,12 @@ describe('format helpers', () => {
     expect(formatMoney(-125)).toBe('−$125')
   })
 })
+
+describe('formatMoney in Arabic', () => {
+  it('shows a plain dollar sign so RTL text does not read "$US"', () => {
+    const text = formatMoney(210, { lang: 'ar' })
+    expect(text).toContain('210')
+    expect(text).toContain('$')
+    expect(text).not.toContain('US')
+  })
+})

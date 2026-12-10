@@ -12,6 +12,7 @@ export function useRouteHandle() {
 export function useDocumentTitle(titleKey) {
   const { t, i18n } = useTranslation()
   useEffect(() => {
+    if (titleKey === null) return
     document.title = titleKey && titleKey !== 'pages.home' ? `${t(titleKey)} | Stayora` : 'Stayora'
   }, [titleKey, t, i18n.language])
 }

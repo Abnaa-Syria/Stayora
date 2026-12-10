@@ -35,3 +35,18 @@ export function useTestimonials() {
     staleTime: Infinity,
   })
 }
+
+export function useHotel(id) {
+  return useQuery({
+    queryKey: ['hotel', id],
+    queryFn: ({ signal }) => api(`/hotels/${id}`, { signal }),
+    retry: (count, error) => error?.status !== 404 && count < 1,
+  })
+}
+
+export function useSimilarHotels(id) {
+  return useQuery({
+    queryKey: ['hotel', id, 'similar'],
+    queryFn: ({ signal }) => api(`/hotels/${id}/similar`, { signal }),
+  })
+}

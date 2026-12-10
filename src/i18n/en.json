@@ -85,7 +85,9 @@
     "previous": "Previous",
     "next": "Next",
     "clear": "Clear",
-    "done": "Done"
+    "done": "Done",
+    "close": "Close",
+    "breadcrumb": "Breadcrumb"
   },
   "search": {
     "where": "Where are you going?",
@@ -127,7 +129,17 @@
     "from": "From",
     "perNight": "per night",
     "viewDetails": "View details",
-    "viewDetailsOf": "View details of {{name}}"
+    "viewDetailsOf": "View details of {{name}}",
+    "topRated": "Top rated",
+    "night": "night",
+    "reviews_one": "{{count}} review",
+    "reviews_other": "{{count}} reviews",
+    "upToGuests_one": "Up to {{count}} guest",
+    "upToGuests_other": "Up to {{count}} guests",
+    "totalFor_one": "{{price}} total for {{count}} night",
+    "totalFor_other": "{{price}} total for {{count}} nights",
+    "starClass_one": "{{count}}-star hotel",
+    "starClass_other": "{{count}}-star hotel"
   },
   "home": {
     "hero": {
@@ -250,5 +262,145 @@
       "nature": "Nature escapes",
       "cultural": "Cultural getaways"
     }
+  },
+  "filters": {
+    "title": "Filter results",
+    "reset": "Clear all",
+    "price": "Price range (per night)",
+    "minPrice": "Minimum price",
+    "maxPrice": "Maximum price",
+    "propertyType": "Property type",
+    "stars": "Star rating",
+    "starCount_one": "{{count}} star",
+    "starCount_other": "{{count}} stars",
+    "amenities": "Amenities",
+    "apply": "Apply filters"
+  },
+  "propertyTypes": {
+    "hotel": "Hotel",
+    "resort": "Resort",
+    "lodge": "Lodge & camp",
+    "apartment": "Apartment hotel"
+  },
+  "amenities": {
+    "wifi": "Free WiFi",
+    "pool": "Swimming pool",
+    "breakfast": "Breakfast included",
+    "restaurant": "Restaurant",
+    "parking": "Parking",
+    "gym": "Gym",
+    "spa": "Spa",
+    "bar": "Bar",
+    "beach": "Beach access",
+    "airportShuttle": "Airport shuttle",
+    "familyRooms": "Family rooms",
+    "freeCancellation": "Free cancellation"
+  },
+  "sort": {
+    "label": "Sort by",
+    "recommended": "Recommended",
+    "priceAsc": "Price: low to high",
+    "priceDesc": "Price: high to low",
+    "rating": "Guest rating"
+  },
+  "pagination": {
+    "label": "Results pages",
+    "page": "Page {{number}}"
+  },
+  "hotelsPage": {
+    "eyebrow": "Find your perfect stay",
+    "title": "Hotels Across Egypt",
+    "subtitle": "Discover amazing places and unforgettable stays.",
+    "count_one": "{{formatted}} property found",
+    "count_other": "{{formatted}} properties found",
+    "countIn_one": "{{formatted}} property in {{place}}",
+    "countIn_other": "{{formatted}} properties in {{place}}",
+    "loading": "Looking for hotels…",
+    "emptyTitle": "No hotels match your search",
+    "emptyText": "Try removing some filters, changing the price range or searching another destination.",
+    "allHotels": "See all hotels"
+  },
+  "gallery": {
+    "open": "Open photo {{number}} of {{name}}",
+    "all_one": "{{count}} photo",
+    "all_other": "{{count}} photos",
+    "title": "Photos of {{name}}",
+    "position": "{{current}} / {{total}}",
+    "photoOf": "Photo {{number}} of {{name}}"
+  },
+  "booking": {
+    "dates": "Check-in — Check-out",
+    "roomType": "Room type",
+    "guests": "Guests",
+    "priceLine": "{{price}} × {{nights}} × {{rooms}}",
+    "taxesLater": "Taxes and fees are added at checkout.",
+    "bookNow": "Book now",
+    "problems": {
+      "dates": "Choose your check-in and check-out dates first.",
+      "capacity_one": "This room fits up to {{count}} guest. Add a room or choose a larger room.",
+      "capacity_other": "This room fits up to {{count}} guests per room. Add a room or choose a larger room.",
+      "availability": "Only {{available}} of this room left. Lower the number of rooms or choose another room."
+    },
+    "freeCancelUntil": "Free cancellation until {{date}}",
+    "freeCancelHours_one": "Free cancellation up to {{count}} hour before check-in",
+    "freeCancelHours_other": "Free cancellation up to {{count}} hours before check-in",
+    "nonRefundable": "Non-refundable",
+    "payAtProperty": "No payment today. Pay when you stay."
+  },
+  "room": {
+    "guests_one": "{{count}} guest",
+    "guests_other": "{{count}} guests",
+    "beds": {
+      "queen": "1 queen bed",
+      "king": "1 king bed",
+      "twoQueens": "2 queen beds"
+    },
+    "m2": "m²",
+    "select": "Select",
+    "selected": "Selected",
+    "selectName": "Select {{name}}"
+  },
+  "reviews": {
+    "words": {
+      "exceptional": "Exceptional",
+      "excellent": "Excellent",
+      "veryGood": "Very good",
+      "good": "Good"
+    },
+    "scores": {
+      "cleanliness": "Cleanliness",
+      "location": "Location",
+      "service": "Service",
+      "value": "Value for money"
+    },
+    "sampleNote": "Sample reviews for the demo.",
+    "showLess": "Show fewer reviews",
+    "showAll": "Show all {{count}} reviews"
+  },
+  "hotelPage": {
+    "sections": "Hotel sections",
+    "tabs": {
+      "overview": "Overview",
+      "rooms": "Rooms",
+      "about": "About hotel",
+      "reviews": "Reviews"
+    },
+    "description": "Description",
+    "learnMore": "Learn more",
+    "showLess": "Show less",
+    "checkInFrom": "Check-in from {{time}}",
+    "checkOutUntil": "Check-out until {{time}}",
+    "cancelPolicy_one": "Free cancellation up to {{count}} hour before arrival on selected rooms",
+    "cancelPolicy_other": "Free cancellation up to {{count}} hours before arrival on selected rooms",
+    "payLaterPolicy": "Pay at the property available on selected rooms",
+    "facilities": "The facilities",
+    "roomsTitle": "Rooms & Suites",
+    "roomsText": "Choose the room that fits your trip",
+    "reviewsTitle": "Guest reviews",
+    "similarEyebrow": "Suggestions for you",
+    "similarTitle": "Similar <hl>Hotels</hl>",
+    "similarText": "Stays nearby or with a similar feel",
+    "notFoundTitle": "We couldn't find this hotel",
+    "notFoundText": "It may have been removed, or the link is incomplete."
   }
 }

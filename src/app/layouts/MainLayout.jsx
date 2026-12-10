@@ -5,7 +5,8 @@ import { useDocumentTitle, useRouteHandle } from '@/app/hooks'
 
 export function MainLayout() {
   const handle = useRouteHandle()
-  useDocumentTitle(handle.title)
+  // Pages with a data-driven title (hotel name) set it themselves.
+  useDocumentTitle(handle.dynamicTitle ? null : handle.title)
 
   return (
     <div className="flex min-h-dvh flex-col">
