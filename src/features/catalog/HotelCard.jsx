@@ -49,8 +49,8 @@ export function FavoriteButton({ hotelId, className }) {
   )
 }
 
-/** Vertical hotel card (home carousels, similar hotels). Price is "from" the cheapest room. */
-export function HotelCard({ hotel, search = '' }) {
+/** Vertical hotel card (home carousels, similar hotels, favorites, offers). Price is "from" the cheapest room. `note` adds a line under the location. */
+export function HotelCard({ hotel, search = '', note }) {
   const { t, i18n } = useTranslation()
   const localize = useLocalize()
   const money = useMoney()
@@ -99,6 +99,7 @@ export function HotelCard({ hotel, search = '' }) {
           <MapPin className="size-4 shrink-0" aria-hidden />
           {localize(hotel.destination.name)}, {localize(hotel.destination.country)}
         </p>
+        {note}
 
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4">
           <div className="flex flex-col">

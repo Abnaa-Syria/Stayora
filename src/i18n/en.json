@@ -67,11 +67,6 @@
     "terms": "Terms & conditions",
     "privacy": "Privacy policy"
   },
-  "placeholder": {
-    "title": "{{page}} is on its way",
-    "body": "We are building this page in the next phase.",
-    "back": "Back to home"
-  },
   "notFound": {
     "title": "Looks like you took a wrong turn",
     "body": "The page you are looking for doesn't exist or has moved.",
@@ -485,7 +480,11 @@
       "expiry": "Enter a valid date (MM/YY) that is not in the past.",
       "cvv": "Enter the 3-digit code on the back of the card.",
       "flightNumber": "Enter a flight number like MS 985.",
-      "birthDate": "Enter a valid date that is not in the future."
+      "birthDate": "Enter a valid date that is not in the future.",
+      "bookingId": "Use the format STY-XXXXXX, as in your confirmation.",
+      "topic": "Choose a topic.",
+      "messageShort": "Write at least 20 characters so we can help.",
+      "messageLong": "Keep your message under 2000 characters."
     }
   },
   "bookingFlow": {
@@ -777,5 +776,179 @@
     "title": "Something went wrong",
     "body": "This page could not load. Reload to try again, or go back to the home page.",
     "reload": "Reload page"
+  },
+  "offers": {
+    "eyebrow": "Exclusive deals",
+    "title": "Exclusive hotel deals",
+    "subtitle": "Save up to 30% on selected stays, for a limited time.",
+    "filter": "Deal type",
+    "types": {
+      "all": "All deals",
+      "weekend": "Weekend",
+      "lastMinute": "Last minute",
+      "longStay": "Long stay",
+      "members": "Members only"
+    },
+    "endsIn_one": "Ends in {{count}} day",
+    "endsIn_other": "Ends in {{count}} days",
+    "endsToday": "Ends today",
+    "locked": {
+      "title": "Members-only deal",
+      "text": "Sign in to unlock {{percent}}% off this stay.",
+      "cta": "Sign in to unlock"
+    },
+    "empty": {
+      "title": "No deals of this type right now",
+      "text": "New deals are added every week. Check the other tabs or browse all hotels.",
+      "cta": "Browse hotels"
+    },
+    "terms": "Deals apply to the dates and rooms shown and while rooms last. The final price is confirmed before you pay."
+  },
+  "about": {
+    "eyebrow": "About Stayora",
+    "title": "Better hotels, better stays",
+    "subtitle": "We help travelers find the right place to stay and book it with clear prices and no surprises.",
+    "story": {
+      "eyebrow": "Our story",
+      "title": "Built for travelers who <hl>value clarity</hl>",
+      "p1": "Stayora started with a simple frustration: hotel prices that changed at checkout and policies hidden in small print. We set out to make booking a stay feel as good as the trip itself.",
+      "p2": "Today we work with handpicked hotels across Egypt’s coasts, cities and deserts, and show every cost, from the room to the last tax, before you pay.",
+      "imageAlt": "The Red Sea coast and mountains at Dahab"
+    },
+    "mission": {
+      "title": "Our mission",
+      "text": "Make every booking simple, honest and personal, from the first search to check-out."
+    },
+    "how": {
+      "eyebrow": "How we work",
+      "title": "Your stay in <hl>three simple steps</hl>",
+      "steps": {
+        "search": {
+          "title": "Search",
+          "text": "Pick a destination and your dates, then filter by price, stars and what matters to you."
+        },
+        "book": {
+          "title": "Book",
+          "text": "Choose a room, add transfers or tours, and pay securely, or pay at the property where available."
+        },
+        "enjoy": {
+          "title": "Enjoy",
+          "text": "Get your confirmation at once, manage the booking from your account and enjoy the stay."
+        }
+      }
+    },
+    "values": {
+      "eyebrow": "What we stand for",
+      "title": "The values behind <hl>every booking</hl>",
+      "items": {
+        "transparent": {
+          "title": "Clear prices",
+          "text": "The total you see before paying is the total you pay. Taxes included."
+        },
+        "care": {
+          "title": "Real care",
+          "text": "A support team that answers, from your first question to after your stay."
+        },
+        "local": {
+          "title": "Local knowledge",
+          "text": "Hotels and experiences chosen by people who know each destination."
+        },
+        "secure": {
+          "title": "Safe booking",
+          "text": "Encrypted payments and sign-in without passwords to remember."
+        }
+      }
+    },
+    "cta": {
+      "title": "Start planning your trip",
+      "text": "Find a stay that fits your plans and your budget.",
+      "button": "Find hotels"
+    }
+  },
+  "contact": {
+    "title": "Contact us",
+    "subtitle": "Questions about a booking, a payment or anything else? We are here to help.",
+    "form": {
+      "title": "Send us a message",
+      "bookingId": "Booking number",
+      "topic": "Topic",
+      "chooseTopic": "Choose a topic",
+      "message": "Message",
+      "messagePlaceholder": "Tell us how we can help.",
+      "minChars_one": "{{count}} more character needed",
+      "minChars_other": "{{count}} more characters needed",
+      "enough": "Looks good.",
+      "send": "Send message"
+    },
+    "topics": {
+      "existing": "An existing booking",
+      "payment": "Payment",
+      "refund": "Refund",
+      "other": "Something else"
+    },
+    "sent": {
+      "title": "Thanks, we got your message",
+      "text": "We will reply to {{email}} within one working day.",
+      "ticket": "Your ticket number"
+    },
+    "cards": {
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "hours": "Working hours"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "subtitle": "Quick answers about booking, payment, cancellation and your account.",
+      "items": {
+        "book": {
+          "q": "How do I book a stay?",
+          "a": "Search for a destination and dates, open a hotel, choose a room and press Book now. You can add extra services, then pay to confirm."
+        },
+        "payment": {
+          "q": "Which payment methods can I use?",
+          "a": "Visa, Mastercard and mada cards, Apple Pay, and for some rooms, paying at the property during your stay."
+        },
+        "memberPrice": {
+          "q": "What is the member discount?",
+          "a": "When you are signed in, you get 5% off the room price on every booking. It is shown in the order summary."
+        },
+        "cancel": {
+          "q": "How do I cancel a booking?",
+          "a": "Open My bookings, choose the booking and press Cancel booking. The window shows whether cancelling is free before you confirm."
+        },
+        "refund": {
+          "q": "When will I get my refund?",
+          "a": "Refunds go back to the card you paid with, usually within 5 to 10 working days depending on your bank."
+        },
+        "change": {
+          "q": "Can I change my dates?",
+          "a": "Changing dates online is coming soon. For now, contact us with your booking number and we will help."
+        },
+        "payAtProperty": {
+          "q": "What does pay at property mean?",
+          "a": "Nothing is charged when you book. You pay the hotel directly during your stay."
+        },
+        "account": {
+          "q": "Do I need a password?",
+          "a": "No. You sign in with a one-time code sent to your email or phone."
+        }
+      }
+    }
+  },
+  "legal": {
+    "updated": "Last updated: {{date}}",
+    "contents": "Contents",
+    "draft": "Draft text for review. The final legal wording will be provided by the Stayora team before launch."
+  },
+  "meta": {
+    "default": "Book hotels and stays with Stayora: transparent prices, member discounts and extra services in one place.",
+    "destinations": "Explore Egypt’s top destinations, from Red Sea beaches to Nile cities, and find hotels in each.",
+    "hotels": "Compare hotels by price, stars, amenities and free cancellation, and book with clear prices.",
+    "offers": "Exclusive hotel deals: weekend, last-minute, long-stay and members-only offers with up to 30% off.",
+    "about": "Stayora helps travelers find and book the right stay with clear prices and real support.",
+    "contact": "Contact Stayora support and find answers about booking, payment, cancellation and your account.",
+    "terms": "The terms that apply when you search and book stays with Stayora.",
+    "privacy": "How Stayora collects, uses and protects your personal data."
   }
 }

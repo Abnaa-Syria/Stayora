@@ -15,6 +15,7 @@ import { useHotel, useSimilarHotels } from '@/features/catalog/queries'
 import { parseSearch, toSearchString } from '@/features/search/searchParams'
 import { useCarousel } from '@/hooks/useCarousel'
 import { useLocalize } from '@/i18n/useLocalize'
+import { setMetaDescription } from '@/app/hooks'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/cn'
 import { BookingCard } from './hotel/BookingCard'
@@ -103,9 +104,14 @@ export default function HotelDetailsPage() {
   const booking = { ...search, roomId: params.get('room') ?? '' }
   const name = hotel ? localize(hotel.name) : ''
 
+  // "Royal Palm Resort, Dubai | Stayora" (requirements doc, section 6.4).
+  const place = hotel ? localize(hotel.destination.name) : ''
+  const description = hotel ? localize(hotel.description) : ''
   useEffect(() => {
-    if (name) document.title = `${name} | Stayora`
-  }, [name])
+    if (!name) return
+    document.title = `${name}, ${place} | Stayora`
+    setMetaDescription(description)
+  }, [name, place, description])
 
   if (isPending) return <DetailsSkeleton />
   if (isError) {

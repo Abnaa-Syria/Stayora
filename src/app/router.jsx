@@ -4,14 +4,10 @@ import { AuthLayout } from './layouts/AuthLayout'
 import { AccountLayout } from './layouts/AccountLayout'
 import { RequireAuth } from './RequireAuth'
 import { RouteError } from './RouteError'
-import PlaceholderPage from '@/pages/PlaceholderPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 
 // Site map from the requirements doc, section 2. `handle.title` is a translation key;
 // `handle.header: 'transparent'` puts the header over a hero photo.
-// Each phase swaps a PlaceholderPage for a lazy-loaded page:
-//   lazy: { Component: async () => (await import('@/pages/HomePage')).default }
-const page = (path, title, extra = {}) => ({ path, Component: PlaceholderPage, handle: { title }, ...extra })
 
 // A hero page: the header sits over its photo.
 const heroPage = (path, title, load) => ({
@@ -26,6 +22,8 @@ const lazyPage = (path, title, load) => ({
   handle: { title },
   lazy: { Component: async () => (await load()).default },
 })
+
+const loadLegal = () => import('@/pages/static/LegalPage')
 
 export const router = createBrowserRouter([
   {
@@ -44,11 +42,11 @@ export const router = createBrowserRouter([
             handle: { title: 'pages.hotelDetails', dynamicTitle: true },
             lazy: { Component: async () => (await import('@/pages/HotelDetailsPage')).default },
           },
-          page('/offers', 'pages.offers'),
-          page('/about', 'pages.about'),
-          page('/contact', 'pages.contact'),
-          page('/terms', 'pages.terms'),
-          page('/privacy', 'pages.privacy'),
+          heroPage('/offers', 'pages.offers', () => import('@/pages/static/OffersPage')),
+          heroPage('/about', 'pages.about', () => import('@/pages/static/AboutPage')),
+          lazyPage('/contact', 'pages.contact', () => import('@/pages/static/ContactPage')),
+          { ...lazyPage('/terms', 'pages.terms', loadLegal), handle: { title: 'pages.terms', legal: 'terms' } },
+          { ...lazyPage('/privacy', 'pages.privacy', loadLegal), handle: { title: 'pages.privacy', legal: 'privacy' } },
           {
             Component: RequireAuth,
             children: [
