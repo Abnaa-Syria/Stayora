@@ -1,3 +1,5 @@
+import { useAuth } from '@/store/auth'
+
 // One switch between the mock API (MSW) and the real backend:
 // set VITE_API_URL to the backend address and VITE_USE_MOCKS=false.
 export const API_URL = import.meta.env.VITE_API_URL ?? '/api'
@@ -9,6 +11,14 @@ export class ApiError extends Error {
     this.status = status
     this.data = data
   }
+}
+
+function headersFor(body) {
+  const headers = {}
+  if (body) headers['Content-Type'] = 'application/json'
+  const token = useAuth.getState().token
+  if (token) headers.Authorization = `Bearer ${token}`
+  return headers
 }
 
 /** JSON fetch with query params; throws ApiError on non-2xx responses. */
@@ -25,7 +35,7 @@ export async function api(path, { method = 'GET', params, body, signal } = {}) {
   const res = await fetch(url, {
     method,
     signal,
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    headers: headersFor(body),
     body: body ? JSON.stringify(body) : undefined,
   })
   const data = res.status === 204 ? null : await res.json().catch(() => null)

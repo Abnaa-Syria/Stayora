@@ -60,3 +60,19 @@ describe('formatMoney in Arabic', () => {
     expect(text).not.toContain('US')
   })
 })
+
+describe('person add-ons', () => {
+  it('charge only the people taking part when a head count is chosen', () => {
+    const p = calculatePricing({
+      pricePerNight: 100,
+      checkIn: '2026-03-20',
+      checkOut: '2026-03-23',
+      guests: 4,
+      addOns: [
+        { id: 'tour', price: 50, unit: 'person', quantity: 1 },
+        { id: 'breakfast', price: 10, unit: 'person_day', quantity: 2 },
+      ],
+    })
+    expect(p.addOnLines.map((l) => l.amount)).toEqual([50, 60])
+  })
+})

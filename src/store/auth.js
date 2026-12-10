@@ -1,16 +1,22 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-/** Signed-in user. Real tokens replace this when the backend exists. */
+/** Signed-in user and their API token. */
 export const useAuth = create(
   persist(
     (set) => ({
       user: null,
-      signIn: (user) => set({ user }),
+      token: null,
+      signIn: (user, token) => set({ user, token }),
       updateUser: (patch) => set((s) => ({ user: s.user ? { ...s.user, ...patch } : s.user })),
-      signOut: () => set({ user: null }),
+      signOut: () => set({ user: null, token: null }),
     }),
-    { name: 'stayora-auth' },
+    {
+      name: 'stayora-auth',
+      version: 1,
+      // Version 0 kept no token; the mock token is derived from the user id.
+      migrate: (state) => ({ ...state, token: state?.user ? `mock-${state.user.id}` : null }),
+    },
   ),
 )
 

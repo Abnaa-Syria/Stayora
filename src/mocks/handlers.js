@@ -1,8 +1,11 @@
 import { delay, http, HttpResponse } from 'msw'
 import { API_URL } from '@/lib/api'
-import { MOCK_OTP } from '@/lib/config'
+import { HOTELS_PAGE_SIZE, MOCK_OTP, PRICING } from '@/lib/config'
+import { nightsBetween, toIsoDate } from '@/lib/format'
+import { calculatePricing } from '@/lib/pricing'
+import { addOnsFor } from './data/addOns'
+import { loadBookings, newBookingId, saveBooking } from './data/bookings'
 import { findUser, loadUsers, saveUsers } from './data/users'
-import { HOTELS_PAGE_SIZE } from '@/lib/config'
 import { destinations } from './data/destinations'
 import { hotels, minPriceOf, originalMinPriceOf, roomPrice } from './data/hotels'
 import { reviewsFor, scoresFor } from './data/reviews'
@@ -76,6 +79,70 @@ function hotelDetails(h, index) {
     rooms: h.rooms.map((r) => ({ ...r, price: roomPrice(h, r), originalPrice: h.discountPercent ? r.pricePerNight : null })),
     scores: scoresFor(h),
     reviews: reviewsFor(h, index),
+  }
+}
+
+/** User id from "Authorization: Bearer mock-<id>", or null. */
+function userIdOf(request) {
+  const match = /^Bearer mock-(.+)$/.exec(request.headers.get('Authorization') ?? '')
+  return match?.[1] ?? null
+}
+
+const fail = (status, code, message = code) => HttpResponse.json({ code, message }, { status })
+
+/** Test card that is always declined, to try the payment error state. */
+const DECLINED_CARD = '4000000000000002'
+
+/**
+ * Builds a booking the way the backend would: prices come from the hotel data, never from the client.
+ * Returns { error } with an HTTP status and code when the request can't be booked.
+ */
+function createBooking(body, userId) {
+  const index = hotels.findIndex((h) => h.id === body.hotelId)
+  const hotel = hotels[index]
+  const room = hotel?.rooms.find((r) => r.id === body.roomId)
+  if (!room) return { error: [404, 'NOT_FOUND'] }
+
+  const { checkIn, checkOut, adults, children = 0, rooms = 1, payment, guest } = body
+  const today = toIsoDate(new Date())
+  if (!checkIn || !checkOut || checkIn < today || nightsBetween(checkIn, checkOut) < 1) return { error: [400, 'INVALID_DATES'] }
+  if (adults + children > room.maxGuests * rooms) return { error: [409, 'OVER_CAPACITY'] }
+  if (rooms > room.available) return { error: [409, 'SOLD_OUT'] }
+  if (payment?.method === 'payAtProperty' && !room.payAtProperty) return { error: [400, 'PAYMENT_METHOD'] }
+  if (!['card', 'applePay', 'payAtProperty'].includes(payment?.method)) return { error: [400, 'PAYMENT_METHOD'] }
+  if (payment.method === 'card' && payment.card?.number === DECLINED_CARD) return { error: [402, 'CARD_DECLINED'] }
+
+  const d = destinationBySlug[hotel.destination]
+  const catalog = Object.fromEntries(addOnsFor(hotel, d).flatMap((g) => g.items.map((a) => [a.id, a])))
+  const guests = adults + children
+  const chosen = (body.addOns ?? [])
+    .filter((a) => catalog[a.id])
+    .map((a) => {
+      const item = catalog[a.id]
+      const quantity = item.unit === 'trip' ? undefined : Math.min(guests, Math.max(1, a.quantity ?? guests))
+      return { ...item, quantity, details: item.needsFlight ? a.details ?? null : undefined }
+    })
+  const price = roomPrice(hotel, room)
+  const pricing = calculatePricing({ pricePerNight: price, checkIn, checkOut, rooms, guests, addOns: chosen, isMember: true })
+
+  return {
+    booking: {
+      id: newBookingId(),
+      userId,
+      status: 'confirmed',
+      createdAt: new Date().toISOString(),
+      hotel: { ...hotelCard(hotel), checkIn: hotel.checkIn, checkOut: hotel.checkOut },
+      room: { id: room.id, name: room.name, image: room.image, price, freeCancellationHours: room.freeCancellationHours, payAtProperty: room.payAtProperty },
+      stay: { checkIn, checkOut, adults, children, rooms },
+      addOns: chosen.map((a, i) => ({ id: a.id, icon: a.icon, title: a.title, unit: a.unit, price: a.price, people: a.quantity ?? null, details: a.details ?? null, amount: pricing.addOnLines[i].amount })),
+      pricing: { ...pricing, addOnLines: undefined, taxRate: PRICING.taxRate, discountRate: PRICING.memberDiscountRate },
+      payment: {
+        method: payment.method,
+        status: payment.method === 'payAtProperty' ? 'due' : 'paid',
+        ...(payment.method === 'card' && { brand: payment.card.brand, last4: payment.card.number.slice(-4) }),
+      },
+      guest,
+    },
   }
 }
 
@@ -188,6 +255,38 @@ export const handlers = [
     const score = (h) => (h.destination === hotel.destination ? 2 : 0) + (destinationBySlug[h.destination].categories.some((c) => kinds.includes(c)) ? 1 : 0)
     const list = hotels.filter((h) => h.id !== hotel.id).sort((a, b) => score(b) - score(a) || b.rating - a.rating)
     return HttpResponse.json(list.slice(0, 8).map(hotelCard))
+  }),
+
+  http.get(url('/hotels/:id/add-ons'), async ({ params }) => {
+    await latency()
+    const hotel = hotels.find((h) => h.id === params.id)
+    if (!hotel) return fail(404, 'NOT_FOUND')
+    return HttpResponse.json(addOnsFor(hotel, destinationBySlug[hotel.destination]))
+  }),
+
+  // Bookings belong to the signed-in user (Authorization header).
+  http.post(url('/bookings'), async ({ request }) => {
+    await delay(1200 + Math.random() * 800) // payment takes a moment
+    const userId = userIdOf(request)
+    if (!userId) return fail(401, 'UNAUTHORIZED')
+    const { booking, error } = createBooking(await request.json(), userId)
+    if (error) return fail(...error)
+    saveBooking(booking)
+    return HttpResponse.json(booking, { status: 201 })
+  }),
+
+  http.get(url('/bookings'), async ({ request }) => {
+    await latency()
+    const userId = userIdOf(request)
+    if (!userId) return fail(401, 'UNAUTHORIZED')
+    return HttpResponse.json(loadBookings().filter((b) => b.userId === userId))
+  }),
+
+  http.get(url('/bookings/:id'), async ({ request, params }) => {
+    await latency()
+    const booking = loadBookings().find((b) => b.id === params.id && b.userId === userIdOf(request))
+    if (!booking) return fail(404, 'NOT_FOUND')
+    return HttpResponse.json(booking)
   }),
 
   http.get(url('/testimonials'), async () => {

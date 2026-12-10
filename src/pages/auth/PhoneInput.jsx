@@ -8,7 +8,7 @@ export function PhoneInput({ id, codeProps, phoneProps, invalid, describedBy }) 
   const { t } = useTranslation()
   return (
     <div dir="ltr" className="flex gap-2">
-      <select {...codeProps} aria-label={t('auth.countryCode')} className={cn(inputClass(false), 'w-28 shrink-0 px-2')}>
+      <select {...codeProps} aria-label={t('auth.countryCode')} className={cn(inputClass(false), 'w-28! shrink-0 px-2')}>
         {COUNTRY_CODES.map((c) => (
           <option key={c.code} value={c.code}>
             {t(`auth.countries.${c.key}`)} {c.code}
@@ -23,7 +23,7 @@ export function PhoneInput({ id, codeProps, phoneProps, invalid, describedBy }) 
         placeholder="50 000 0000"
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
-        className={inputClass(invalid)}
+        className={cn(inputClass(invalid), 'min-w-0')}
         {...phoneProps}
       />
     </div>

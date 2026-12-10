@@ -40,6 +40,7 @@ export function useHotel(id) {
   return useQuery({
     queryKey: ['hotel', id],
     queryFn: ({ signal }) => api(`/hotels/${id}`, { signal }),
+    enabled: Boolean(id),
     retry: (count, error) => error?.status !== 404 && count < 1,
   })
 }

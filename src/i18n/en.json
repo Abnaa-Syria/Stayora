@@ -475,7 +475,171 @@
         "phone": "No account uses this number yet."
       },
       "accountExists": "An account with this email already exists.",
-      "wrongCode": "That code isn't right. Check it and try again."
+      "wrongCode": "That code isn't right. Check it and try again.",
+      "requestsLong": "Keep requests under 500 characters.",
+      "method": "Choose a payment method.",
+      "cardNumber": "Enter a valid card number.",
+      "cardBrand": "We accept Visa, Mastercard and mada cards.",
+      "cardName": "Enter the name as it appears on the card.",
+      "expiry": "Enter a valid date (MM/YY) that is not in the past.",
+      "cvv": "Enter the 3-digit code on the back of the card.",
+      "flightNumber": "Enter a flight number like MS 985."
+    }
+  },
+  "bookingFlow": {
+    "steps": {
+      "label": "Booking steps",
+      "addOns": "Add-ons",
+      "payment": "Payment",
+      "confirmation": "Confirmation",
+      "done": "done"
+    },
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people",
+    "guests_one": "{{count}} guest",
+    "guests_other": "{{count}} guests",
+    "backToHotel": "Back to hotel",
+    "summary": {
+      "title": "Order summary",
+      "arrival": "Arrival date",
+      "departure": "Departure date",
+      "length": "Length of stay",
+      "roomPrice": "Room price ({{nights}})",
+      "roomPriceRooms": "Room price ({{nights}} × {{rooms}})",
+      "memberDiscount": "Member discount (5%)",
+      "taxes": "Taxes and fees (15%)",
+      "total": "Total amount",
+      "secure": "All transactions are encrypted and completely secure."
+    },
+    "unavailable": {
+      "title": "We can't continue this booking",
+      "hotel": "This hotel is no longer available. Browse other hotels to find your stay.",
+      "room": "This room is no longer offered. Pick another room at the hotel.",
+      "backToHotel": "Back to hotel",
+      "browse": "Browse hotels"
+    },
+    "flight": {
+      "title": "Flight details",
+      "number": "Flight number",
+      "arrival": "Arrival time on {{date}}",
+      "note": "Your driver tracks the flight and waits up to 60 minutes after landing.",
+      "cancel": "Cancel",
+      "save": "Save and add",
+      "arrivesAt": "arrives {{time}}",
+      "edit": "Edit"
+    },
+    "addOn": {
+      "add": "Add",
+      "addNamed": "Add {{name}}",
+      "added": "Added",
+      "remove": "Remove",
+      "removeNamed": "Remove {{name}}",
+      "fewer": "One person fewer",
+      "more": "One person more",
+      "peopleFor": "People for {{name}}"
+    },
+    "units": {
+      "trip": "trip",
+      "person": "person",
+      "person_day": "person per night"
+    },
+    "groups": {
+      "transfers": {
+        "title": "Airport transfers",
+        "subtitle": "Start your trip stress-free, with a ride waiting for you."
+      },
+      "tours": {
+        "title": "Tours & activities in {{destination}}",
+        "subtitle": "Discover the best experiences during your stay."
+      },
+      "extras": {
+        "title": "Extra services",
+        "subtitle": "Add more comfort to your stay."
+      }
+    },
+    "addOnsPage": {
+      "title": "Make your stay even better",
+      "subtitle": "Add services now or skip this step. You can change them until you pay.",
+      "continue": "Continue to payment",
+      "skip": "Skip for now"
+    },
+    "card": {
+      "number": "Card number",
+      "name": "Name on card",
+      "expiry": "Expiry date",
+      "expiryPlaceholder": "MM/YY",
+      "cvv": "CVV",
+      "brands": {
+        "visa": "Visa card",
+        "mastercard": "Mastercard",
+        "mada": "mada card"
+      }
+    },
+    "methods": {
+      "card": {
+        "title": "Credit or debit card",
+        "text": "Visa, Mastercard and mada"
+      },
+      "applePay": {
+        "title": "Apple Pay",
+        "text": "Pay with Face ID or Touch ID"
+      },
+      "payAtProperty": {
+        "title": "Pay at property",
+        "text": "No payment today. Pay when you stay.",
+        "unavailable": "Not available for this room"
+      }
+    },
+    "paymentStatus": {
+      "paid": "Paid",
+      "due": "Pay at property"
+    },
+    "checkout": {
+      "back": "Back to add-ons",
+      "title": "Confirm and pay",
+      "subtitle": "Check your details and choose how to pay.",
+      "guest": "Main guest",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "requests": "Special requests",
+      "requestsPlaceholder": "For example: a quiet room, a baby cot or early arrival. Requests depend on availability.",
+      "payment": "Payment method",
+      "demoCards": "Demo mode: pay with <b>4242 4242 4242 4242</b>, any future date and any CVV. <b>4000 0000 0000 0002</b> is declined.",
+      "terms": "I agree to the <terms>Terms & conditions</terms> and the <privacy>Privacy policy</privacy>.",
+      "pay": "Pay {{amount}}",
+      "confirm": "Confirm booking",
+      "processing": "Processing…",
+      "simulated": "Payments in this version are simulated. No money is charged.",
+      "noChargeNow": "Nothing is charged now. You pay the hotel during your stay.",
+      "errors": {
+        "CARD_DECLINED": "Your card was declined. Check the details or try another card.",
+        "SOLD_OUT": "This room just sold out for your dates. Go back to the hotel to pick another room.",
+        "OVER_CAPACITY": "The room is too small for your guests. Go back to the hotel to change the room or guests.",
+        "PAYMENT_METHOD": "This payment method is not available for this room. Choose another one.",
+        "generic": "We couldn't complete your booking. Nothing was charged. Please try again."
+      }
+    },
+    "confirmation": {
+      "title": "Your booking is confirmed!",
+      "number": "Booking number",
+      "copy": "Copy",
+      "copied": "Copied",
+      "sentTo": "A confirmation was sent to",
+      "yourStay": "Your stay",
+      "room": "Room",
+      "guests": "Guests",
+      "payment": "Payment",
+      "goodToKnow": "Good to know",
+      "checkInOut": "Check-in and check-out",
+      "times": "Check-in from {{checkIn}} · Check-out until {{checkOut}}",
+      "address": "Address",
+      "map": "Open in maps",
+      "newTab": "opens in a new tab",
+      "cancellation": "Cancellation policy",
+      "myBookings": "View my bookings",
+      "receipt": "Download receipt",
+      "home": "Back to home",
+      "notFound": "We couldn't find this booking."
     }
   }
 }

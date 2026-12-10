@@ -39,8 +39,8 @@ export default function VerifyPage() {
     verify.mutate(
       { channel: state.channel, value: state.value, code: value, intent: state.intent, profile: state.profile },
       {
-        onSuccess: ({ user }) => {
-          signIn(user)
+        onSuccess: ({ user, token }) => {
+          signIn(user, token)
           navigate(state.redirect ?? '/', { replace: true })
         },
         onError: () => setCode(''),

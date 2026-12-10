@@ -18,6 +18,13 @@ const heroPage = (path, title, load) => ({
   lazy: { Component: async () => (await load()).default },
 })
 
+// A lazy page under the main header.
+const lazyPage = (path, title, load) => ({
+  path,
+  handle: { title },
+  lazy: { Component: async () => (await load()).default },
+})
+
 export const router = createBrowserRouter([
   {
     Component: MainLayout,
@@ -39,9 +46,9 @@ export const router = createBrowserRouter([
       {
         Component: RequireAuth,
         children: [
-          page('/booking/add-ons', 'pages.addOns'),
-          page('/booking/checkout', 'pages.checkout'),
-          page('/booking/confirmation/:bookingId', 'pages.confirmation'),
+          lazyPage('/booking/add-ons', 'pages.addOns', () => import('@/pages/booking/AddOnsPage')),
+          lazyPage('/booking/checkout', 'pages.checkout', () => import('@/pages/booking/CheckoutPage')),
+          lazyPage('/booking/confirmation/:bookingId', 'pages.confirmation', () => import('@/pages/booking/ConfirmationPage')),
           page('/account/bookings', 'pages.bookings'),
           page('/account/bookings/:bookingId', 'pages.bookingDetails'),
           page('/account/favorites', 'pages.favorites'),

@@ -53,7 +53,7 @@ export function Footer() {
   const { t, i18n } = useTranslation()
 
   return (
-    <footer className="bg-navy text-surface">
+    <footer className="bg-navy text-surface print:hidden">
       <div className="container-site grid gap-10 pt-10 pb-8 sm:grid-cols-2 lg:grid-cols-[251px_200px_200px_269px] lg:justify-between">
         <div className="flex flex-col gap-5">
           <Logo light className="self-start" />

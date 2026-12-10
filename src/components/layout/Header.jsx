@@ -135,7 +135,7 @@ export function Header({ transparent = false }) {
   return (
     <header
       className={cn(
-        'inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-200',
+        'inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-200 print:hidden',
         transparent ? 'fixed' : 'sticky',
         onPhoto ? 'bg-transparent text-white' : 'bg-white text-navy',
         scrolled && 'shadow-card',

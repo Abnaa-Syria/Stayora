@@ -5,17 +5,18 @@ const round2 = (n) => Math.round(n * 100) / 100
 
 /**
  * Quantity an add-on is charged for, by its unit:
- * trip = once per selected quantity, person = per guest, person_day = per guest per night.
+ *   trip       = once (or `quantity` times)
+ *   person     = per person taking part; `quantity` is that head count, all guests by default
+ *   person_day = per person per night
  */
 export function addOnQuantity(addOn, { guests, nights }) {
-  const qty = addOn.quantity ?? 1
   switch (addOn.unit) {
     case 'person':
-      return qty * guests
+      return addOn.quantity ?? guests
     case 'person_day':
-      return qty * guests * nights
+      return (addOn.quantity ?? guests) * nights
     default:
-      return qty
+      return addOn.quantity ?? 1
   }
 }
 
