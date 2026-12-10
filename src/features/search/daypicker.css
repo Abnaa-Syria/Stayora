@@ -1,0 +1,22 @@
+/* react-day-picker themed with the Stayora tokens. */
+.stayora-rdp {
+  --rdp-accent-color: var(--color-primary);
+  --rdp-accent-background-color: var(--color-primary-soft);
+  --rdp-day-height: 40px;
+  --rdp-day-width: 40px;
+  --rdp-day_button-height: 38px;
+  --rdp-day_button-width: 38px;
+  --rdp-months-gap: 2rem;
+  --rdp-nav-height: 2.5rem;
+  font-family: var(--font-sans);
+}
+.stayora-rdp .rdp-caption_label {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+.stayora-rdp .rdp-chevron {
+  fill: var(--color-primary);
+}
+[dir='rtl'] .stayora-rdp .rdp-chevron {
+  transform: scaleX(-1);
+}

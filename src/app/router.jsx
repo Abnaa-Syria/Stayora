@@ -10,12 +10,20 @@ import NotFoundPage from '@/pages/NotFoundPage'
 //   lazy: { Component: async () => (await import('@/pages/HomePage')).default }
 const page = (path, title, extra = {}) => ({ path, Component: PlaceholderPage, handle: { title }, ...extra })
 
+// A hero page: the header sits over its photo.
+const heroPage = (path, title, load) => ({
+  path,
+  handle: { title, header: 'transparent' },
+  lazy: { Component: async () => (await load()).default },
+})
+
 export const router = createBrowserRouter([
   {
     Component: MainLayout,
+    HydrateFallback: () => null,
     children: [
-      page('/', 'pages.home'),
-      page('/destinations', 'pages.destinations'),
+      heroPage('/', 'pages.home', () => import('@/pages/HomePage')),
+      heroPage('/destinations', 'pages.destinations', () => import('@/pages/DestinationsPage')),
       page('/hotels', 'pages.hotels'),
       page('/hotels/:hotelId', 'pages.hotelDetails'),
       page('/offers', 'pages.offers'),

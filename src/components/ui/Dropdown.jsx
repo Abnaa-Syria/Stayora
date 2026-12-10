@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useId, useRef, useState } from 'react'
+import { useDismiss } from '@/hooks/useDismiss'
 import { cn } from '@/lib/cn'
 
 /**
@@ -11,21 +12,8 @@ export function Dropdown({ trigger, label, items, align = 'end', className, menu
   const rootRef = useRef(null)
   const menuId = useId()
 
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e) => {
-      if (!rootRef.current?.contains(e.target)) setOpen(false)
-    }
-    const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(false)
-    }
-    document.addEventListener('pointerdown', onDown)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('pointerdown', onDown)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
+  const close = useCallback(() => setOpen(false), [])
+  useDismiss(rootRef, open, close)
 
   return (
     <div ref={rootRef} className={cn('relative', className)}>

@@ -15,6 +15,8 @@
   --color-surface: #f2f2f2;
   --color-success: #12a150;
   --color-danger: #d92d20;
+  --color-star: #fdad00;
+  --color-sky: #246bfd;
 
   --font-sans: 'Cairo', system-ui, sans-serif;
   --font-display: 'Alexandria', 'Cairo', system-ui, sans-serif;

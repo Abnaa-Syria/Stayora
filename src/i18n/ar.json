@@ -13,8 +13,15 @@
     "currency": "العملة",
     "account": "قائمة الحساب"
   },
-  "languages": { "en": "English", "ar": "العربية" },
-  "currencies": { "USD": "دولار أمريكي", "SAR": "ريال سعودي", "EGP": "جنيه مصري" },
+  "languages": {
+    "en": "English",
+    "ar": "العربية"
+  },
+  "currencies": {
+    "USD": "دولار أمريكي",
+    "SAR": "ريال سعودي",
+    "EGP": "جنيه مصري"
+  },
   "account": {
     "bookings": "حجوزاتي",
     "favorites": "المفضلة",
@@ -73,5 +80,199 @@
   "errors": {
     "generic": "حدث خطأ ما.",
     "retry": "حاول مرة أخرى"
+  },
+  "common": {
+    "previous": "السابق",
+    "next": "التالي",
+    "clear": "مسح",
+    "done": "تم"
+  },
+  "search": {
+    "where": "إلى أين تذهب؟",
+    "dates": "اختر التواريخ",
+    "occupancy": "عدد النزلاء",
+    "submit": "بحث",
+    "destinationPlaceholder": "ابحث عن فندق أو مدينة أو وجهة",
+    "datesPlaceholder": "تاريخ الوصول — تاريخ المغادرة",
+    "suggestions": "اقتراحات",
+    "searching": "جارٍ البحث…",
+    "noSuggestions": "لا توجد نتائج مطابقة. اضغط بحث للبحث عنها على أي حال.",
+    "hotelCount_zero": "لا فنادق",
+    "hotelCount_one": "فندق واحد",
+    "hotelCount_two": "فندقان",
+    "hotelCount_few": "{{count}} فنادق",
+    "hotelCount_many": "{{count}} فندقًا",
+    "hotelCount_other": "{{count}} فندق",
+    "nights_zero": "{{count}} ليلة",
+    "nights_one": "ليلة واحدة",
+    "nights_two": "ليلتان",
+    "nights_few": "{{count}} ليالٍ",
+    "nights_many": "{{count}} ليلة",
+    "nights_other": "{{count}} ليلة",
+    "pickCheckIn": "اختر تاريخ الوصول",
+    "pickCheckOut": "الآن اختر تاريخ المغادرة",
+    "decrease": "تقليل {{label}}",
+    "increase": "زيادة {{label}}",
+    "adults": "البالغون",
+    "adultsHint": "13 سنة فأكثر",
+    "children": "الأطفال",
+    "childrenHint": "من 0 إلى 12 سنة",
+    "rooms": "الغرف",
+    "adultsCount_zero": "{{count}} بالغ",
+    "adultsCount_one": "بالغ واحد",
+    "adultsCount_two": "بالغان",
+    "adultsCount_few": "{{count}} بالغين",
+    "adultsCount_many": "{{count}} بالغًا",
+    "adultsCount_other": "{{count}} بالغ",
+    "childrenCount_zero": "بدون أطفال",
+    "childrenCount_one": "طفل واحد",
+    "childrenCount_two": "طفلان",
+    "childrenCount_few": "{{count}} أطفال",
+    "childrenCount_many": "{{count}} طفلًا",
+    "childrenCount_other": "{{count}} طفل",
+    "roomsCount_zero": "{{count}} غرفة",
+    "roomsCount_one": "غرفة واحدة",
+    "roomsCount_two": "غرفتان",
+    "roomsCount_few": "{{count}} غرف",
+    "roomsCount_many": "{{count}} غرفة",
+    "roomsCount_other": "{{count}} غرفة"
+  },
+  "hotel": {
+    "addFavorite": "أضف إلى المفضلة",
+    "removeFavorite": "أزل من المفضلة",
+    "off": "خصم {{percent}}%",
+    "roomsLeft_zero": "لا غرف متاحة",
+    "roomsLeft_one": "غرفة واحدة متبقية",
+    "roomsLeft_two": "غرفتان متبقيتان",
+    "roomsLeft_few": "{{count}} غرف متبقية",
+    "roomsLeft_many": "{{count}} غرفة متبقية",
+    "roomsLeft_other": "{{count}} غرفة متبقية",
+    "rating": "التقييم",
+    "from": "يبدأ من",
+    "perNight": "لليلة",
+    "viewDetails": "عرض التفاصيل",
+    "viewDetailsOf": "عرض تفاصيل {{name}}"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "فنادق أفضل، إقامة أجمل",
+      "title1": "اعثر على",
+      "title2": "إقامتك",
+      "title3": "المثالية",
+      "body": "احجز فندقك بأسعار واضحة وعروض حصرية وتجربة حجز سهلة. إقامات مميزة ورحلات لا تُنسى، كلها في مكان واحد.",
+      "featuredName": "شرم الشيخ",
+      "featuredCountry": "مصر",
+      "featuredText": "إقامات خلابة للحظات لا تُنسى."
+    },
+    "trust": {
+      "handpicked": {
+        "title": "فنادق مختارة بعناية",
+        "text": "نراجعها قبل عرضها"
+      },
+      "bestPrice": {
+        "title": "ضمان أفضل سعر",
+        "text": "أفضل العروض دائمًا"
+      },
+      "support": {
+        "title": "دعم على مدار الساعة",
+        "text": "نحن هنا من أجلك"
+      }
+    },
+    "why": {
+      "eyebrow": "لماذا تحجز مع Stayora؟",
+      "title": "احجز <hl>إقامتك المثالية</hl> في <hl>خطوات بسيطة</hl>",
+      "items": {
+        "payLater": {
+          "title": "احجز الآن وادفع في الفندق",
+          "text": "إلغاء مجاني لمعظم الغرف"
+        },
+        "reviews": {
+          "title": "تقييمات حقيقية من نزلاء حقيقيين",
+          "text": "معلومات موثوقة من نزلاء مثلك"
+        },
+        "handpicked": {
+          "title": "أماكن إقامة مختارة بعناية",
+          "text": "فنادق ومنتجعات ونُزل وأكثر"
+        },
+        "support": {
+          "title": "خدمة عملاء موثوقة على مدار الساعة",
+          "text": "معك قبل الإقامة وأثناءها وبعدها"
+        }
+      }
+    },
+    "planner": {
+      "eyebrow": "مخطط رحلات سريع وسهل",
+      "title": "مخطط رحلات <hl>سريع</hl> و<hl>سهل</hl>",
+      "description": "اختر طابع رحلتك واكتشف أفضل الوجهات في مصر",
+      "vibes": "طابع الرحلة"
+    },
+    "deals": {
+      "eyebrow": "عروض نهاية الأسبوع",
+      "title": "عروض <hl>نهاية الأسبوع</hl>",
+      "description": "أسعار لفترة محدودة على فنادق يحبها مسافرونا"
+    },
+    "recommended": {
+      "eyebrow": "اقتراحات لك",
+      "title": "مقترحة <hl>لك</hl>",
+      "description": "إقامات بأعلى تقييم حسب آراء النزلاء"
+    },
+    "banner": {
+      "eyebrow": "عرض لفترة محدودة",
+      "title": "عروض <hl>فنادق حصرية</hl>",
+      "text": "وفّر حتى {{percent}}% على فنادق مختارة في أنحاء مصر.",
+      "points": {
+        "price": "أسعار واضحة بلا رسوم خفية",
+        "instant": "تأكيد فوري",
+        "verified": "فنادق موثّقة"
+      },
+      "cta": "استكشف العروض",
+      "upTo": "حتى",
+      "percent": "{{percent}}%",
+      "off": "خصم"
+    },
+    "testimonials": {
+      "eyebrow": "آراء العملاء",
+      "title": "شاهد ماذا يقول <hl>عملاؤنا</hl> عنا",
+      "goTo": "عرض الرأي {{number}}"
+    }
+  },
+  "trending": {
+    "eyebrow": "وجهات شائعة",
+    "title": "الوجهات <hl>الأكثر رواجًا</hl>",
+    "description": "الأماكن الأكثر حجزًا من مسافرينا هذا الشهر"
+  },
+  "vibes": {
+    "beach": "شواطئ واسترخاء",
+    "hiking": "مغامرات المشي الجبلي",
+    "history": "تاريخ وثقافة",
+    "photography": "تصوير",
+    "snorkeling": "مغامرات الغطس"
+  },
+  "categories": {
+    "all": "كل الوجهات",
+    "beach": "شاطئ",
+    "city": "مدينة",
+    "nature": "طبيعة",
+    "luxury": "فاخرة",
+    "family": "عائلية",
+    "cultural": "ثقافية"
+  },
+  "destinationsPage": {
+    "eyebrow": "استكشف العالم",
+    "title": "اكتشف وجهتك القادمة",
+    "subtitle": "أماكن مذهلة. إقامات لا تُنسى.",
+    "searchPlaceholder": "ابحث عن وجهة أو مدينة أو فندق…",
+    "searchCta": "اعرض الفنادق",
+    "filterLabel": "تصفية الوجهات حسب النوع",
+    "popular": "وجهات شائعة",
+    "empty": "لا توجد وجهات من هذا النوع حاليًا.",
+    "showAll": "اعرض كل الوجهات",
+    "inspirationEyebrow": "إلهام للسفر",
+    "inspiration": {
+      "beach": "أفضل الوجهات الشاطئية",
+      "city": "رحلات المدن",
+      "nature": "هروب إلى الطبيعة",
+      "cultural": "رحلات ثقافية"
+    }
   }
 }

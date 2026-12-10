@@ -13,8 +13,15 @@
     "currency": "Currency",
     "account": "Account menu"
   },
-  "languages": { "en": "English", "ar": "العربية" },
-  "currencies": { "USD": "US Dollar", "SAR": "Saudi Riyal", "EGP": "Egyptian Pound" },
+  "languages": {
+    "en": "English",
+    "ar": "العربية"
+  },
+  "currencies": {
+    "USD": "US Dollar",
+    "SAR": "Saudi Riyal",
+    "EGP": "Egyptian Pound"
+  },
   "account": {
     "bookings": "My bookings",
     "favorites": "Favorites",
@@ -73,5 +80,175 @@
   "errors": {
     "generic": "Something went wrong.",
     "retry": "Try again"
+  },
+  "common": {
+    "previous": "Previous",
+    "next": "Next",
+    "clear": "Clear",
+    "done": "Done"
+  },
+  "search": {
+    "where": "Where are you going?",
+    "dates": "Select dates",
+    "occupancy": "Select occupancy",
+    "submit": "Search",
+    "destinationPlaceholder": "Search hotels, cities, or destinations",
+    "datesPlaceholder": "Check-in date — Check-out date",
+    "suggestions": "Suggestions",
+    "searching": "Searching…",
+    "noSuggestions": "No matches. Press Search to look for it anyway.",
+    "hotelCount_one": "{{count}} hotel",
+    "hotelCount_other": "{{count}} hotels",
+    "nights_one": "{{count}} night",
+    "nights_other": "{{count}} nights",
+    "pickCheckIn": "Pick your check-in date",
+    "pickCheckOut": "Now pick your check-out date",
+    "decrease": "Fewer {{label}}",
+    "increase": "More {{label}}",
+    "adults": "Adults",
+    "adultsHint": "Age 13 or above",
+    "children": "Children",
+    "childrenHint": "Age 0 to 12",
+    "rooms": "Rooms",
+    "adultsCount_one": "{{count}} adult",
+    "adultsCount_other": "{{count}} adults",
+    "childrenCount_one": "{{count}} child",
+    "childrenCount_other": "{{count}} children",
+    "roomsCount_one": "{{count}} room",
+    "roomsCount_other": "{{count}} rooms"
+  },
+  "hotel": {
+    "addFavorite": "Save to favorites",
+    "removeFavorite": "Remove from favorites",
+    "off": "{{percent}}% off",
+    "roomsLeft_one": "{{count}} room left",
+    "roomsLeft_other": "{{count}} rooms left",
+    "rating": "Rating",
+    "from": "From",
+    "perNight": "per night",
+    "viewDetails": "View details",
+    "viewDetailsOf": "View details of {{name}}"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Better hotels, better stays",
+      "title1": "Find Your",
+      "title2": "Perfect",
+      "title3": "Stay",
+      "body": "Book hotels with clear prices, exclusive offers and a simple booking experience. Unique stays and unforgettable trips, all in one place.",
+      "featuredName": "Sharm El Sheikh",
+      "featuredCountry": "Egypt",
+      "featuredText": "Breathtaking stays for unforgettable moments."
+    },
+    "trust": {
+      "handpicked": {
+        "title": "Handpicked hotels",
+        "text": "Checked before they are listed"
+      },
+      "bestPrice": {
+        "title": "Best Price Guarantee",
+        "text": "Always the best deals"
+      },
+      "support": {
+        "title": "24/7 Support",
+        "text": "We're here for you"
+      }
+    },
+    "why": {
+      "eyebrow": "Why book with Stayora?",
+      "title": "Book your <hl>perfect stay</hl> in a few <hl>simple steps</hl>",
+      "items": {
+        "payLater": {
+          "title": "Book now, pay at the property",
+          "text": "Free cancellation on most rooms"
+        },
+        "reviews": {
+          "title": "Real reviews from real guests",
+          "text": "Get trusted information from guests like you"
+        },
+        "handpicked": {
+          "title": "Handpicked properties",
+          "text": "Hotels, resorts, lodges and more"
+        },
+        "support": {
+          "title": "Trusted customer service you can rely on, 24/7",
+          "text": "Help before, during and after your stay"
+        }
+      }
+    },
+    "planner": {
+      "eyebrow": "Quick and easy trip planner",
+      "title": "<hl>Quick</hl> And <hl>Easy</hl> Trip Planner",
+      "description": "Pick a vibe and explore the top destinations in Egypt",
+      "vibes": "Trip vibes"
+    },
+    "deals": {
+      "eyebrow": "Offers for the weekend",
+      "title": "Weekend <hl>Deals</hl>",
+      "description": "Limited-time prices on hotels our travelers love"
+    },
+    "recommended": {
+      "eyebrow": "Suggestions for you",
+      "title": "Recommended <hl>For You</hl>",
+      "description": "Top-rated stays picked from guest reviews"
+    },
+    "banner": {
+      "eyebrow": "Limited time offer",
+      "title": "Exclusive <hl>Hotel Deals</hl>",
+      "text": "Save up to {{percent}}% on selected hotels across Egypt.",
+      "points": {
+        "price": "Clear prices, no hidden fees",
+        "instant": "Instant confirmation",
+        "verified": "Verified hotels"
+      },
+      "cta": "Explore deals",
+      "upTo": "Up to",
+      "percent": "{{percent}}%",
+      "off": "OFF"
+    },
+    "testimonials": {
+      "eyebrow": "Testimonials",
+      "title": "See What <hl>Our Clients</hl> Say About Us",
+      "goTo": "Show review {{number}}"
+    }
+  },
+  "trending": {
+    "eyebrow": "Popular destinations",
+    "title": "Trending <hl>Destinations</hl>",
+    "description": "The places our travelers book most this month"
+  },
+  "vibes": {
+    "beach": "Beaches & Relaxation",
+    "hiking": "Hiking Adventures",
+    "history": "History & Culture",
+    "photography": "Photography",
+    "snorkeling": "Snorkeling Adventures"
+  },
+  "categories": {
+    "all": "All Destinations",
+    "beach": "Beach",
+    "city": "City",
+    "nature": "Nature",
+    "luxury": "Luxury",
+    "family": "Family",
+    "cultural": "Cultural"
+  },
+  "destinationsPage": {
+    "eyebrow": "Explore the world",
+    "title": "Discover Your Next Destination",
+    "subtitle": "Amazing places. Unforgettable stays.",
+    "searchPlaceholder": "Search destinations, cities or hotels…",
+    "searchCta": "Find hotels",
+    "filterLabel": "Filter destinations by type",
+    "popular": "Popular destinations",
+    "empty": "No destinations match this type yet.",
+    "showAll": "Show all destinations",
+    "inspirationEyebrow": "Travel inspiration",
+    "inspiration": {
+      "beach": "Best beach destinations",
+      "city": "City breaks",
+      "nature": "Nature escapes",
+      "cultural": "Cultural getaways"
+    }
   }
 }

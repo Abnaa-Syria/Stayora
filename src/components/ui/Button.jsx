@@ -6,6 +6,7 @@ const VARIANTS = {
   primary: 'bg-primary text-white hover:bg-primary-dark disabled:bg-primary/50',
   outline: 'border border-primary text-primary hover:bg-primary-soft disabled:opacity-50',
   'outline-light': 'border border-white text-white hover:bg-white/10',
+  light: 'bg-white text-navy hover:bg-white/90',
   ghost: 'text-navy hover:bg-surface disabled:opacity-50',
   soft: 'bg-surface text-navy hover:bg-line disabled:opacity-60',
   link: 'text-primary hover:underline underline-offset-4 !px-0 !h-auto',
