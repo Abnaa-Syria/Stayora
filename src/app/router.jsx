@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router'
 import { MainLayout } from './layouts/MainLayout'
+import { AuthLayout } from './layouts/AuthLayout'
 import { RequireAuth } from './RequireAuth'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import NotFoundPage from '@/pages/NotFoundPage'
@@ -35,9 +36,6 @@ export const router = createBrowserRouter([
       page('/contact', 'pages.contact'),
       page('/terms', 'pages.terms'),
       page('/privacy', 'pages.privacy'),
-      page('/login', 'pages.login'),
-      page('/register', 'pages.register'),
-      page('/verify', 'pages.verify'),
       {
         Component: RequireAuth,
         children: [
@@ -51,6 +49,15 @@ export const router = createBrowserRouter([
         ],
       },
       { path: '*', Component: NotFoundPage },
+    ],
+  },
+  {
+    Component: AuthLayout,
+    HydrateFallback: () => null,
+    children: [
+      { path: '/login', handle: { title: 'pages.login' }, lazy: { Component: async () => (await import('@/pages/auth/LoginPage')).default } },
+      { path: '/register', handle: { title: 'pages.register' }, lazy: { Component: async () => (await import('@/pages/auth/RegisterPage')).default } },
+      { path: '/verify', handle: { title: 'pages.verify' }, lazy: { Component: async () => (await import('@/pages/auth/VerifyPage')).default } },
     ],
   },
 ])

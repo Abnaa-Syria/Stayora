@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink, useNavigate } from 'react-router'
+import { NavLink, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { CalendarCheck, Heart, LogOut, Menu, UserRound, X } from 'lucide-react'
 import { Logo } from '@/components/brand/Logo'
@@ -21,6 +21,12 @@ const NAV_ITEMS = [
   { to: '/offers', key: 'offers' },
   { to: '/about', key: 'about' },
 ]
+
+/** Sign-in link that brings the visitor back to the current page. */
+function useLoginHref() {
+  const { pathname, search } = useLocation()
+  return pathname === '/' ? '/login' : `/login?redirect=${encodeURIComponent(pathname + search)}`
+}
 
 function useScrolled(threshold = 12) {
   const [scrolled, setScrolled] = useState(false)
@@ -115,6 +121,7 @@ export function Header({ transparent = false }) {
   const user = useAuth((s) => s.user)
   const accountItems = useAccountItems()
   const scrolled = useScrolled()
+  const loginHref = useLoginHref()
   const [menuOpen, setMenuOpen] = useState(false)
   const onPhoto = transparent && !scrolled && !menuOpen
 
@@ -160,7 +167,7 @@ export function Header({ transparent = false }) {
           {user ? (
             <Dropdown label={t('nav.account')} trigger={<Avatar user={user} />} items={accountItems} />
           ) : (
-            <Button to="/login" variant={onPhoto ? 'outline-light' : 'outline'} size="md">
+            <Button to={loginHref} variant={onPhoto ? 'outline-light' : 'outline'} size="md">
               {t('nav.signIn')}
             </Button>
           )}
@@ -183,6 +190,7 @@ export function Header({ transparent = false }) {
 }
 
 function MobileMenu({ user, accountItems, onClose }) {
+  const loginHref = useLoginHref()
   const { t } = useTranslation()
   const { lang, setLang, currency, setCurrency } = usePreferences()
 
@@ -257,7 +265,7 @@ function MobileMenu({ user, accountItems, onClose }) {
               </ul>
             </>
           ) : (
-            <Button to="/login" block size="lg" onClick={onClose}>
+            <Button to={loginHref} block size="lg" onClick={onClose}>
               {t('nav.signIn')}
             </Button>
           )}

@@ -402,5 +402,80 @@
     "similarText": "Stays nearby or with a similar feel",
     "notFoundTitle": "We couldn't find this hotel",
     "notFoundText": "It may have been removed, or the link is incomplete."
+  },
+  "auth": {
+    "slogan": "Start your journey in one click, and explore a beautiful world!",
+    "slide": "Show photo {{number}}",
+    "copyright": "© {{year}} Stayora. All rights reserved.",
+    "or": "or",
+    "continueWith": "Continue with {{provider}}",
+    "providers": {
+      "google": "Google",
+      "apple": "Apple",
+      "facebook": "Facebook"
+    },
+    "socialSoon": "Social sign-in will be available soon. For now, continue with your email or phone number.",
+    "channels": {
+      "email": "Email address",
+      "phone": "Phone number"
+    },
+    "channelLabel": "Sign in with",
+    "countryCode": "Country code",
+    "countries": {
+      "sa": "SA",
+      "eg": "EG",
+      "ae": "AE"
+    },
+    "fields": {
+      "email": "Email address",
+      "phone": "Phone number",
+      "name": "Full name"
+    },
+    "optional": "optional",
+    "codeLabel": "Verification code",
+    "digit": "Digit {{number}} of {{total}}",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to continue your journey. We will send you a one-time code, no password needed.",
+      "submit": "Send code",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create one"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "Book faster, keep your trips in one place and get member prices.",
+      "terms": "I agree to the <terms>Terms & Conditions</terms> and the <privacy>Privacy Policy</privacy>.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "verify": {
+      "back": {
+        "email": "Use a different email",
+        "phone": "Use a different number"
+      },
+      "title": "Enter your code",
+      "subtitle_one": "We sent a {{count}}-digit code to",
+      "subtitle_other": "We sent a {{count}}-digit code to",
+      "submit": "Verify",
+      "demoHint": "Demo mode: use the code {{code}}",
+      "resendIn": "You can request a new code in {{time}}",
+      "noCode": "Didn't get a code?",
+      "resend": "Send a new code"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number.",
+      "nameShort": "Enter your full name.",
+      "nameLong": "This name is too long.",
+      "terms": "Please accept the terms to continue.",
+      "noAccount": {
+        "email": "No account uses this email yet.",
+        "phone": "No account uses this number yet."
+      },
+      "accountExists": "An account with this email already exists.",
+      "wrongCode": "That code isn't right. Check it and try again."
+    }
   }
 }

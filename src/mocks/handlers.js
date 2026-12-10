@@ -1,5 +1,7 @@
 import { delay, http, HttpResponse } from 'msw'
 import { API_URL } from '@/lib/api'
+import { MOCK_OTP } from '@/lib/config'
+import { findUser, loadUsers, saveUsers } from './data/users'
 import { HOTELS_PAGE_SIZE } from '@/lib/config'
 import { destinations } from './data/destinations'
 import { hotels, minPriceOf, originalMinPriceOf, roomPrice } from './data/hotels'
@@ -191,5 +193,30 @@ export const handlers = [
   http.get(url('/testimonials'), async () => {
     await latency()
     return HttpResponse.json(testimonials)
+  }),
+
+  // Passwordless sign-in: send a one-time code. In the mock every code is MOCK_OTP (123456).
+  // body: { channel: 'email' | 'phone', value, intent: 'login' | 'register' }
+  http.post(url('/auth/otp'), async ({ request }) => {
+    await latency()
+    const { channel, value, intent } = await request.json()
+    const user = findUser(channel, value)
+    if (intent === 'login' && !user) return HttpResponse.json({ code: 'NO_ACCOUNT', message: 'No account found' }, { status: 404 })
+    if (intent === 'register' && user) return HttpResponse.json({ code: 'ACCOUNT_EXISTS', message: 'Account already exists' }, { status: 409 })
+    return HttpResponse.json({ sent: true, expiresIn: 300 })
+  }),
+
+  // body: { channel, value, code, intent, profile?: { name, email, phone } }
+  http.post(url('/auth/verify'), async ({ request }) => {
+    await latency()
+    const { channel, value, code, intent, profile } = await request.json()
+    if (code !== MOCK_OTP) return HttpResponse.json({ code: 'INVALID_CODE', message: 'Invalid code' }, { status: 400 })
+    let user = findUser(channel, value)
+    if (intent === 'register' && !user) {
+      user = { id: `u${Date.now()}`, name: profile.name, email: profile.email || null, phone: profile.phone || null, avatar: null }
+      saveUsers([...loadUsers(), user])
+    }
+    if (!user) return HttpResponse.json({ code: 'NO_ACCOUNT', message: 'No account found' }, { status: 404 })
+    return HttpResponse.json({ user, token: `mock-${user.id}` })
   }),
 ]
