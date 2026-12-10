@@ -1,0 +1,77 @@
+{
+  "brand": "Stayora",
+  "nav": {
+    "home": "الرئيسية",
+    "hotels": "الفنادق",
+    "destinations": "الوجهات",
+    "offers": "العروض",
+    "about": "من نحن",
+    "signIn": "تسجيل الدخول",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "language": "اللغة",
+    "currency": "العملة",
+    "account": "قائمة الحساب"
+  },
+  "languages": { "en": "English", "ar": "العربية" },
+  "currencies": { "USD": "دولار أمريكي", "SAR": "ريال سعودي", "EGP": "جنيه مصري" },
+  "account": {
+    "bookings": "حجوزاتي",
+    "favorites": "المفضلة",
+    "profile": "الملف الشخصي",
+    "signOut": "تسجيل الخروج"
+  },
+  "footer": {
+    "tagline": "السعي إلى الكمال يعني الاستمتاع بالرحلة، لا الوجهة فقط",
+    "services": "الخدمات",
+    "about": "عن Stayora",
+    "contactInfo": "معلومات التواصل",
+    "hotels": "الفنادق",
+    "destinations": "الوجهات",
+    "offers": "العروض",
+    "contact": "تواصل معنا",
+    "aboutStayora": "من نحن",
+    "howWeWork": "كيف نعمل",
+    "faq": "الأسئلة الشائعة",
+    "terms": "الشروط والخصوصية",
+    "hours": "ساعات العمل: {{hours}}",
+    "copyright": "© {{year}} Stayora. جميع الحقوق محفوظة.",
+    "by": "تطوير"
+  },
+  "pages": {
+    "home": "الرئيسية",
+    "destinations": "الوجهات",
+    "hotels": "الفنادق",
+    "hotelDetails": "تفاصيل الفندق",
+    "addOns": "الخدمات الإضافية",
+    "checkout": "الدفع",
+    "confirmation": "تأكيد الحجز",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "verify": "رمز التحقق",
+    "bookings": "حجوزاتي",
+    "bookingDetails": "تفاصيل الحجز",
+    "favorites": "المفضلة",
+    "profile": "الملف الشخصي",
+    "offers": "العروض",
+    "about": "من نحن",
+    "contact": "تواصل معنا",
+    "terms": "الشروط والأحكام",
+    "privacy": "سياسة الخصوصية"
+  },
+  "placeholder": {
+    "title": "صفحة {{page}} قادمة قريباً",
+    "body": "نعمل على هذه الصفحة في المرحلة القادمة.",
+    "back": "العودة للرئيسية"
+  },
+  "notFound": {
+    "title": "يبدو أنك سلكت طريقاً خاطئاً",
+    "body": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+    "home": "العودة للرئيسية",
+    "search": "ابحث عن فندق"
+  },
+  "errors": {
+    "generic": "حدث خطأ ما.",
+    "retry": "حاول مرة أخرى"
+  }
+}

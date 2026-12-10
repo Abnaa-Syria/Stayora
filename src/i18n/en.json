@@ -1,0 +1,77 @@
+{
+  "brand": "Stayora",
+  "nav": {
+    "home": "Home",
+    "hotels": "Hotels",
+    "destinations": "Destinations",
+    "offers": "Offers",
+    "about": "About Us",
+    "signIn": "Sign In",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "currency": "Currency",
+    "account": "Account menu"
+  },
+  "languages": { "en": "English", "ar": "العربية" },
+  "currencies": { "USD": "US Dollar", "SAR": "Saudi Riyal", "EGP": "Egyptian Pound" },
+  "account": {
+    "bookings": "My bookings",
+    "favorites": "Favorites",
+    "profile": "Profile",
+    "signOut": "Sign out"
+  },
+  "footer": {
+    "tagline": "Striving for perfection means embracing the journey, not just the goal",
+    "services": "Services",
+    "about": "About",
+    "contactInfo": "Contact Information",
+    "hotels": "Hotels",
+    "destinations": "Destinations",
+    "offers": "Offers",
+    "contact": "Contact Us",
+    "aboutStayora": "About Stayora",
+    "howWeWork": "How we work",
+    "faq": "FAQ",
+    "terms": "Terms & Privacy",
+    "hours": "Working hours: {{hours}}",
+    "copyright": "© {{year}} Stayora. All rights reserved.",
+    "by": "by"
+  },
+  "pages": {
+    "home": "Home",
+    "destinations": "Destinations",
+    "hotels": "Hotels",
+    "hotelDetails": "Hotel details",
+    "addOns": "Add-on services",
+    "checkout": "Checkout",
+    "confirmation": "Booking confirmed",
+    "login": "Sign in",
+    "register": "Create account",
+    "verify": "Verify code",
+    "bookings": "My bookings",
+    "bookingDetails": "Booking details",
+    "favorites": "Favorites",
+    "profile": "Profile",
+    "offers": "Offers",
+    "about": "About us",
+    "contact": "Contact us",
+    "terms": "Terms & conditions",
+    "privacy": "Privacy policy"
+  },
+  "placeholder": {
+    "title": "{{page}} is on its way",
+    "body": "We are building this page in the next phase.",
+    "back": "Back to home"
+  },
+  "notFound": {
+    "title": "Looks like you took a wrong turn",
+    "body": "The page you are looking for doesn't exist or has moved.",
+    "home": "Back to home",
+    "search": "Search hotels"
+  },
+  "errors": {
+    "generic": "Something went wrong.",
+    "retry": "Try again"
+  }
+}

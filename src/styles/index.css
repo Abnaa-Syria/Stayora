@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/* Design tokens from the Stayora Figma file (see requirements doc, section 7). */
+@theme {
+  --color-primary: #0f6ae5;
+  --color-primary-dark: #063597;
+  --color-primary-soft: #e7f0fd;
+  --color-navy: #071f45;
+  --color-accent: #ffbf4f;
+  --color-ink: #121212;
+  --color-muted: #576775;
+  --color-subtle: #787575;
+  --color-line: #dddfe3;
+  --color-line-strong: #d5d5d5;
+  --color-surface: #f2f2f2;
+  --color-success: #12a150;
+  --color-danger: #d92d20;
+
+  --font-sans: 'Cairo', system-ui, sans-serif;
+  --font-display: 'Alexandria', 'Cairo', system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --shadow-card: 0 4px 24px rgb(7 31 69 / 0.08);
+  --shadow-pop: 0 12px 40px rgb(7 31 69 / 0.16);
+
+  --container-site: 1280px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /* Prices, dates and phone numbers keep Western digits in both languages. */
+  [dir='rtl'] .num {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 0;
+  }
+}

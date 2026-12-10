@@ -1,0 +1,44 @@
+import { createBrowserRouter } from 'react-router'
+import { MainLayout } from './layouts/MainLayout'
+import { RequireAuth } from './RequireAuth'
+import PlaceholderPage from '@/pages/PlaceholderPage'
+import NotFoundPage from '@/pages/NotFoundPage'
+
+// Site map from the requirements doc, section 2. `handle.title` is a translation key;
+// `handle.header: 'transparent'` puts the header over a hero photo.
+// Each phase swaps a PlaceholderPage for a lazy-loaded page:
+//   lazy: { Component: async () => (await import('@/pages/HomePage')).default }
+const page = (path, title, extra = {}) => ({ path, Component: PlaceholderPage, handle: { title }, ...extra })
+
+export const router = createBrowserRouter([
+  {
+    Component: MainLayout,
+    children: [
+      page('/', 'pages.home'),
+      page('/destinations', 'pages.destinations'),
+      page('/hotels', 'pages.hotels'),
+      page('/hotels/:hotelId', 'pages.hotelDetails'),
+      page('/offers', 'pages.offers'),
+      page('/about', 'pages.about'),
+      page('/contact', 'pages.contact'),
+      page('/terms', 'pages.terms'),
+      page('/privacy', 'pages.privacy'),
+      page('/login', 'pages.login'),
+      page('/register', 'pages.register'),
+      page('/verify', 'pages.verify'),
+      {
+        Component: RequireAuth,
+        children: [
+          page('/booking/add-ons', 'pages.addOns'),
+          page('/booking/checkout', 'pages.checkout'),
+          page('/booking/confirmation/:bookingId', 'pages.confirmation'),
+          page('/account/bookings', 'pages.bookings'),
+          page('/account/bookings/:bookingId', 'pages.bookingDetails'),
+          page('/account/favorites', 'pages.favorites'),
+          page('/account/profile', 'pages.profile'),
+        ],
+      },
+      { path: '*', Component: NotFoundPage },
+    ],
+  },
+])
