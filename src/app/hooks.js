@@ -21,7 +21,7 @@ export function useDocumentTitle(titleKey) {
   const { t, i18n } = useTranslation()
   useEffect(() => {
     if (titleKey === null) return
-    document.title = titleKey && titleKey !== 'pages.home' ? `${t(titleKey)} | Stayora` : 'Stayora'
+    document.title = titleKey && titleKey !== 'pages.home' ? `${t(titleKey)} | Stayora` : `Stayora | ${t('home.hero.eyebrow')}`
     const page = titleKey?.replace(/^pages\./, '')
     setMetaDescription(t(`meta.${page}`, { defaultValue: t('meta.default') }))
   }, [titleKey, t, i18n.language])
