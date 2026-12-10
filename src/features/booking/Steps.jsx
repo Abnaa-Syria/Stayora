@@ -18,20 +18,25 @@ export function Steps({ current }) {
               <span className="flex items-center gap-2" aria-current={active ? 'step' : undefined}>
                 <span
                   className={cn(
-                    'flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold',
+                    'flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors duration-500',
+                    active && 'ring-4 ring-primary/15',
                     done && 'bg-success text-white',
                     active && 'bg-primary text-white',
                     !done && !active && 'bg-surface text-subtle',
                   )}
                 >
-                  {done ? <Check className="size-4" aria-hidden /> : i + 1}
+                  {done ? <Check className="size-4 animate-[pop-in_0.35s_var(--ease-spring)_both]" aria-hidden /> : i + 1}
                 </span>
                 <span className={cn('text-sm font-semibold', active ? 'text-navy' : 'text-subtle', !active && 'max-sm:sr-only')}>
                   {t(`bookingFlow.steps.${step}`)}
                   {done && <span className="sr-only"> ({t('bookingFlow.steps.done')})</span>}
                 </span>
               </span>
-              {i < STEPS.length - 1 && <span aria-hidden className={cn('h-0.5 flex-1 rounded-full', done ? 'bg-success' : 'bg-line')} />}
+              {i < STEPS.length - 1 && (
+                <span aria-hidden className="relative h-0.5 flex-1 overflow-hidden rounded-full bg-line">
+                  <span className={cn('absolute inset-0 origin-left rounded-full bg-success transition-transform duration-700 rtl:origin-right', done ? 'scale-x-100' : 'scale-x-0')} />
+                </span>
+              )}
             </li>
           )
         })}

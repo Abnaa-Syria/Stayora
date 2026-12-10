@@ -74,7 +74,7 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-5 sm:p-8">
+    <form onSubmit={submit} noValidate data-reveal className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-5 sm:p-8">
       <h2 className="text-2xl font-bold text-navy">{t('contact.form.title')}</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField id="name" label={t('auth.fields.name')} error={errors.name?.message}>
@@ -135,8 +135,8 @@ function ContactCards() {
   return (
     <ul className="flex flex-col gap-4">
       {items.map(({ key, icon: Icon, value }) => (
-        <li key={key} className="flex gap-4 rounded-2xl border border-line bg-white p-5">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+        <li key={key} data-reveal className="group flex gap-4 rounded-2xl border border-line bg-white p-5 transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-[0_12px_30px_rgba(15,106,229,0.12)]">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
             <Icon className="size-6" aria-hidden />
           </span>
           <div className="flex min-w-0 flex-col gap-1">
@@ -170,12 +170,12 @@ export default function ContactPage() {
           </div>
           <div className="flex flex-col gap-3">
             {FAQ.map((key) => (
-              <details key={key} className="group rounded-2xl border border-line bg-white open:shadow-[0_0_24px_rgba(15,106,229,0.08)]">
+              <details key={key} data-reveal className="group rounded-2xl border border-line bg-white transition-shadow duration-300 open:shadow-[0_0_24px_rgba(15,106,229,0.12)] hover:border-primary/30">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-navy [&::-webkit-details-marker]:hidden">
                   {t(`contact.faq.items.${key}.q`)}
                   <ChevronDown className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" aria-hidden />
                 </summary>
-                <p className="px-5 pb-5 text-muted">{t(`contact.faq.items.${key}.a`)}</p>
+                <p className="animate-fade-in px-5 pb-5 text-muted">{t(`contact.faq.items.${key}.a`)}</p>
               </details>
             ))}
           </div>

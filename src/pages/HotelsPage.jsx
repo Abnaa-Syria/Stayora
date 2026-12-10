@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { HeroImage } from '@/components/motion/HeroImage'
 import { useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { SearchX, SlidersHorizontal, X } from 'lucide-react'
@@ -22,19 +23,23 @@ function Hero({ search, destinationLabel }) {
   const { t } = useTranslation()
   return (
     <section className="relative isolate z-10 bg-navy text-white">
-      <img src={heroImage} alt="" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
+      <HeroImage src={heroImage} />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/60 via-navy/30 to-navy/60" />
       <div className="container-site flex min-h-[620px] flex-col justify-end gap-8 pt-32 pb-12 lg:min-h-[751px] lg:pb-16">
         <div className="flex flex-col gap-3">
-          <div className="inline-flex w-fit flex-col gap-2">
+          <div className="inline-flex w-fit animate-fade-up flex-col gap-2">
             <span className="text-xl md:text-[28px]">{t('hotelsPage.eyebrow')}</span>
             <DotLine className="text-white" />
           </div>
-          <h1 className="max-w-3xl text-4xl leading-[1.2] font-bold tracking-[0.08em] sm:text-5xl lg:text-[64px] rtl:tracking-normal">{t('hotelsPage.title')}</h1>
-          <p className="text-base md:text-lg">{t('hotelsPage.subtitle')}</p>
+          <h1 className="max-w-3xl animate-fade-up text-4xl leading-[1.2] font-bold tracking-[0.08em] [animation-delay:120ms] sm:text-5xl lg:text-[64px] rtl:tracking-normal">
+            {t('hotelsPage.title')}
+          </h1>
+          <p className="animate-fade-up text-base [animation-delay:240ms] md:text-lg">{t('hotelsPage.subtitle')}</p>
         </div>
         {/* Remount when the URL search changes (back/forward) so the fields follow it. */}
-        <SearchBar key={toSearchString(search)} initial={search} destinationLabel={destinationLabel} />
+        <div className="animate-fade-up [animation-delay:360ms]">
+          <SearchBar key={toSearchString(search)} initial={search} destinationLabel={destinationLabel} />
+        </div>
       </div>
     </section>
   )
@@ -53,6 +58,7 @@ function FiltersDrawer({ open, onClose, children }) {
       ref={ref}
       onClose={onClose}
       aria-label={t('filters.title')}
+      data-drawer
       className="my-0 ms-auto me-0 h-dvh max-h-none w-[min(100%,380px)] max-w-none bg-white p-0 backdrop:bg-navy/50"
     >
       <div className="flex justify-end p-3">

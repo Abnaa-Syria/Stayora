@@ -6,6 +6,7 @@ import { USE_MOCKS } from '@/lib/api'
 import { i18nReady } from '@/i18n'
 import '@/styles/index.css'
 import { router } from '@/app/router'
+import { startReveal } from '@/lib/reveal'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -22,6 +23,8 @@ async function startMocks() {
 
 // The app must render even if the mock API fails to start (e.g. service workers blocked).
 const mocksReady = startMocks().catch((err) => console.error('[mocks] failed to start', err))
+
+startReveal()
 
 Promise.all([mocksReady, i18nReady]).finally(() => {
   createRoot(document.getElementById('root')).render(

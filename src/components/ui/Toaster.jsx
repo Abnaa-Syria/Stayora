@@ -16,7 +16,7 @@ export function Toaster() {
       {toasts.map((item) => {
         const Icon = ICONS[item.tone]
         return (
-          <div key={item.id} className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl bg-navy px-4 py-3 text-sm text-white shadow-xl">
+          <div key={item.id} className="pointer-events-auto flex w-full max-w-md animate-toast-in items-center gap-3 rounded-xl bg-navy px-4 py-3 text-sm text-white shadow-xl">
             {Icon && <Icon className={cn('size-5 shrink-0', item.tone === 'success' ? 'text-[#4ade80]' : 'text-[#f87171]')} aria-hidden />}
             <span className="flex-1">{item.message}</span>
             {item.action && (

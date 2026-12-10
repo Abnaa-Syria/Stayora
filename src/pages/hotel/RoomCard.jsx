@@ -11,7 +11,13 @@ export function RoomCard({ room, selected, onSelect }) {
   const money = useMoney()
   const name = localize(room.name)
   return (
-    <article className={cn('flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_0_24px_rgba(15,106,229,0.12)]', selected && 'ring-2 ring-primary')}>
+    <article
+      data-reveal
+      className={cn(
+        'flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_0_24px_rgba(15,106,229,0.12)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(15,106,229,0.2)]',
+        selected && 'ring-2 ring-primary',
+      )}
+    >
       <img src={room.image} alt={name} loading="lazy" className="h-56 w-full object-cover" />
       <div className="flex flex-1 flex-col gap-3 p-4">
         <h3 className="text-lg font-bold text-ink">{name}</h3>

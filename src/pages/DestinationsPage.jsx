@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { HeroImage } from '@/components/motion/HeroImage'
 import { useNavigate, useSearchParams } from 'react-router'
 import { Trans, useTranslation } from 'react-i18next'
 import { ChevronRight, MapPin, SearchX } from 'lucide-react'
@@ -38,18 +39,18 @@ function Hero() {
 
   return (
     <section className="relative isolate z-10 bg-navy text-white">
-      <img src={heroImage} alt="" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
+      <HeroImage src={heroImage} />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/60 via-navy/25 to-transparent rtl:bg-gradient-to-l" />
       <div className="container-site flex min-h-[560px] flex-col justify-center gap-4 pt-32 pb-16 lg:min-h-[660px]">
-        <div className="inline-flex w-fit flex-col gap-2">
+        <div className="inline-flex w-fit animate-fade-up flex-col gap-2">
           <span className="text-xl uppercase md:text-2xl">{t('destinationsPage.eyebrow')}</span>
           <DotLine className="text-white" />
         </div>
-        <h1 className="max-w-3xl text-4xl leading-[1.2] font-bold tracking-[0.08em] sm:text-5xl lg:text-[64px] rtl:tracking-normal">
+        <h1 className="max-w-3xl animate-fade-up text-4xl leading-[1.2] font-bold tracking-[0.08em] [animation-delay:120ms] sm:text-5xl lg:text-[64px] rtl:tracking-normal">
           {t('destinationsPage.title')}
         </h1>
-        <p className="text-base md:text-lg">{t('destinationsPage.subtitle')}</p>
-        <form role="search" onSubmit={onSubmit} className="mt-4 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:items-center">
+        <p className="animate-fade-up text-base [animation-delay:240ms] md:text-lg">{t('destinationsPage.subtitle')}</p>
+        <form role="search" onSubmit={onSubmit} className="mt-4 flex animate-fade-up [animation-delay:360ms] w-full max-w-xl flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <MapPin className="pointer-events-none absolute start-4 top-1/2 z-10 size-5 -translate-y-1/2 text-accent" aria-hidden />
             <DestinationField

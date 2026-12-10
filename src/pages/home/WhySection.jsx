@@ -27,9 +27,9 @@ export function WhySection() {
         />
         <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {ITEMS.map(({ key, image }) => (
-            <li key={key} className="flex flex-col items-center gap-5 text-center">
-              <span className="flex size-[220px] items-center justify-center rounded-full border-2 border-dashed border-primary lg:size-[242px]">
-                <img src={image} alt="" loading="lazy" className="size-[196px] rounded-full object-cover lg:size-[216px]" />
+            <li key={key} data-reveal className="group flex flex-col items-center gap-5 text-center">
+              <span className="flex size-[220px] items-center justify-center rounded-full border-2 border-dashed border-primary transition-transform duration-700 ease-out group-hover:rotate-12 lg:size-[242px]">
+                <img src={image} alt="" loading="lazy" className="size-[196px] rounded-full object-cover transition-transform duration-700 ease-out group-hover:-rotate-12 group-hover:scale-105 lg:size-[216px]" />
               </span>
               <span className="flex flex-col gap-2">
                 <span className="text-2xl leading-snug font-bold text-primary">{t(`home.why.items.${key}.title`)}</span>

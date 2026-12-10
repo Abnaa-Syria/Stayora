@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn'
 export function SectionHeading({ eyebrow, title, description, align = 'start', actions, as: Tag = 'h2', className }) {
   const center = align === 'center'
   return (
-    <div className={cn('flex flex-col gap-4', center && 'items-center text-center', className)}>
+    <div data-reveal className={cn('flex flex-col gap-4', center && 'items-center text-center', className)}>
       {eyebrow && (
         <div className={cn('inline-flex flex-col gap-1', center ? 'self-center' : 'self-start')}>
           <span className="text-lg font-bold text-primary md:text-2xl">{eyebrow}</span>

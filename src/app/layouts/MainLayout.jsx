@@ -1,4 +1,5 @@
-import { Outlet, ScrollRestoration } from 'react-router'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { BackToTop } from '@/components/motion/BackToTop'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { Toaster } from '@/components/ui/Toaster'
@@ -9,15 +10,18 @@ export function MainLayout() {
   // Pages with a data-driven title (hotel name) set it themselves.
   useDocumentTitle(handle.dynamicTitle ? null : handle.title)
   useHashScroll()
+  const { pathname } = useLocation()
 
   return (
     <div className="flex min-h-dvh flex-col">
       <Header transparent={handle.header === 'transparent'} />
-      <main className="flex-1">
+      {/* Keyed by path: each page fades in; filters and search changes on the same page do not. */}
+      <main key={pathname} className="flex-1 animate-page-in">
         <Outlet />
       </main>
       <Footer />
       <Toaster />
+      <BackToTop />
       <ScrollRestoration />
     </div>
   )

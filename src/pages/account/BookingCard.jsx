@@ -17,7 +17,10 @@ export function BookingCard({ booking, status }) {
   const date = (iso) => formatDate(iso, i18n.language)
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white sm:flex-row">
+    <article
+      data-reveal
+      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(15,106,229,0.14)] sm:flex-row"
+    >
       <img src={hotel.image} alt="" loading="lazy" className="h-44 w-full object-cover sm:h-auto sm:w-56" />
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -83,8 +86,8 @@ export function BookingCardSkeleton() {
 /** Empty state: icon, why it's empty, next step. */
 export function EmptyState({ icon: Icon, title, text, action }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line-strong px-6 py-14 text-center">
-      <span className="flex size-16 items-center justify-center rounded-full bg-primary-soft text-primary">
+    <div data-reveal="scale" className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line-strong px-6 py-14 text-center">
+      <span className="flex size-16 animate-float items-center justify-center rounded-full bg-primary-soft text-primary">
         <Icon className="size-8" aria-hidden />
       </span>
       <h2 className="text-lg font-bold text-navy">{title}</h2>

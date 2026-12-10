@@ -207,7 +207,7 @@ export default function HotelDetailsPage() {
             </p>
           </div>
 
-          <section id="about" className="flex scroll-mt-28 flex-col gap-4">
+          <section id="about" data-reveal className="flex scroll-mt-28 flex-col gap-4">
             <h2 className="text-2xl font-bold text-navy">{t('hotelPage.description')}</h2>
             <p className="leading-relaxed text-muted">{localize(hotel.description)}</p>
             <button
@@ -250,7 +250,7 @@ export default function HotelDetailsPage() {
               {hotel.amenities.map((key) => {
                 const Icon = AMENITY_ICONS[key]
                 return (
-                  <li key={key} className="flex h-11 items-center gap-2 rounded-full border border-muted px-4 text-muted">
+                  <li key={key} data-reveal="scale" className="flex h-11 items-center gap-2 rounded-full border border-muted px-4 text-muted transition-colors hover:border-primary hover:text-primary">
                     {Icon && <Icon className="size-5" aria-hidden />}
                     {t(`amenities.${key}`)}
                   </li>

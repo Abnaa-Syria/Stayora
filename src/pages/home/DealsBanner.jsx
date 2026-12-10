@@ -17,8 +17,8 @@ export function DealsBanner() {
   const percent = formatNumber(MAX_DISCOUNT, i18n.language)
   return (
     <section className="container-site py-8">
-      <div className="relative isolate overflow-hidden rounded-3xl bg-navy text-white">
-        <img src={image} alt="" loading="lazy" className="absolute inset-y-0 end-0 -z-10 h-full w-full object-cover md:w-2/3" />
+      <div data-reveal="scale" className="group relative isolate overflow-hidden rounded-3xl bg-navy text-white">
+        <img src={image} alt="" loading="lazy" className="absolute inset-y-0 end-0 -z-10 h-full w-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105 md:w-2/3" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy from-35% via-navy/85 to-navy/10 rtl:bg-gradient-to-l" />
 
         <div className="flex flex-col gap-6 p-6 sm:p-10 md:flex-row md:items-center md:justify-between">

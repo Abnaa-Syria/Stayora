@@ -149,7 +149,12 @@ export function Header({ transparent = false }) {
                 <NavLink
                   to={item.to}
                   end={item.end}
-                  className={({ isActive }) => cn('leading-[1.2] hover:opacity-80', isActive ? 'font-bold' : 'font-normal')}
+                  className={({ isActive }) =>
+                    cn(
+                      'relative leading-[1.2] after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-center after:rounded-full after:bg-current after:transition-transform after:duration-300',
+                      isActive ? 'font-bold after:scale-x-100' : 'font-normal after:scale-x-0 hover:after:scale-x-100',
+                    )
+                  }
                 >
                   {t(`nav.${item.key}`)}
                 </NavLink>

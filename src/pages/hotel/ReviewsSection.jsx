@@ -50,7 +50,7 @@ export function ReviewsSection({ hotel }) {
       <div className="flex flex-col gap-4">
         <ul className="flex flex-col gap-4">
           {list.map((r) => (
-            <li key={r.id} className="flex flex-col gap-2 rounded-2xl border border-line p-5">
+            <li key={r.id} data-reveal className="flex flex-col gap-2 rounded-2xl border border-line p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="flex items-center gap-3">
                   <span className="flex size-10 items-center justify-center rounded-full bg-surface font-bold text-navy">{r.name[0]}</span>

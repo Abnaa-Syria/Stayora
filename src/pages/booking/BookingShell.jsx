@@ -5,6 +5,7 @@ import { QueryError } from '@/components/ui/QueryError'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { BookingUnavailable } from '@/features/booking/BookingUnavailable'
 import { Steps } from '@/features/booking/Steps'
+import { AnimatedNumber } from '@/components/motion/AnimatedNumber'
 import { useMoney } from '@/hooks/useMoney'
 
 function ShellSkeleton() {
@@ -70,11 +71,11 @@ export function MobileTotalBar({ total, children }) {
   const { t } = useTranslation()
   const money = useMoney()
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(7,31,69,0.08)] backdrop-blur lg:hidden print:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 animate-[toast-in_0.4s_var(--ease-out-soft)_both] border-t border-line bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(7,31,69,0.08)] backdrop-blur lg:hidden print:hidden">
       <div className="mx-auto flex max-w-2xl items-center justify-between gap-4">
         <div className="flex flex-col">
           <span className="text-xs text-subtle">{t('bookingFlow.summary.total')}</span>
-          <span className="text-lg font-bold text-primary">{money(total)}</span>
+          <AnimatedNumber value={total} format={money} className="text-lg font-bold text-primary tabular-nums" />
         </div>
         {children}
       </div>

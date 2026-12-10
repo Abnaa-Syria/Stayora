@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Lock, MapPin } from 'lucide-react'
+import { AnimatedNumber } from '@/components/motion/AnimatedNumber'
 import { useLocalize } from '@/i18n/useLocalize'
 import { useMoney } from '@/hooks/useMoney'
 import { formatDate } from '@/lib/format'
@@ -76,7 +77,7 @@ export function OrderSummary({ hotel, room, stay, pricing, addOns = [], footer, 
           value={money(pricing.rooms)}
         />
         {addOns.map((line) => (
-          <Row key={line.id} label={label(line, pricing.nights)} value={money(line.amount)} />
+          <Row key={line.id} label={label(line, pricing.nights)} value={money(line.amount)} className="animate-fade-in" />
         ))}
         {pricing.discount > 0 && (
           <Row label={t('bookingFlow.summary.memberDiscount')} value={<span className="text-success">{money(-pricing.discount)}</span>} />
@@ -86,7 +87,7 @@ export function OrderSummary({ hotel, room, stay, pricing, addOns = [], footer, 
 
       <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
         <span className="font-bold text-navy">{t('bookingFlow.summary.total')}</span>
-        <span className="text-2xl font-bold text-primary">{money(pricing.total)}</span>
+        <AnimatedNumber value={pricing.total} format={money} className="text-2xl font-bold text-primary tabular-nums" />
       </div>
 
       {footer}

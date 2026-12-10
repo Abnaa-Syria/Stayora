@@ -24,9 +24,12 @@ export function HotelListCard({ hotel, search, nights, rooms }) {
   const features = ['wifi', 'breakfast', 'pool'].filter((f) => hotel.amenities.includes(f)).slice(0, 2)
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-line bg-white transition-shadow hover:shadow-card md:flex-row">
-      <div className="relative h-52 shrink-0 md:h-auto md:w-[300px]">
-        <img src={hotel.image} alt={name} loading="lazy" className="absolute inset-0 size-full object-cover" />
+    <article
+      data-reveal
+      className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_14px_36px_rgba(15,106,229,0.16)] md:flex-row"
+    >
+      <div className="relative h-52 shrink-0 overflow-hidden md:h-auto md:w-[300px]">
+        <img src={hotel.image} alt={name} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-x-3 top-3 flex items-start justify-between">
           {hotel.discountPercent ? (
             <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-navy">{t('hotel.off', { percent: hotel.discountPercent })}</span>

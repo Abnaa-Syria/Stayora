@@ -1,6 +1,8 @@
 import { useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CircleCheck, Download } from 'lucide-react'
+import { Download } from 'lucide-react'
+import { Confetti } from '@/components/motion/Confetti'
+import { SuccessCheck } from '@/components/motion/SuccessCheck'
 import logo from '@/assets/brand/logo.svg'
 import { Button } from '@/components/ui/Button'
 import { QueryError } from '@/components/ui/QueryError'
@@ -41,11 +43,10 @@ export default function ConfirmationPage() {
       <Steps current={2} />
       <img src={logo} alt="Stayora" className="hidden h-10 w-fit print:block" />
 
+      <Confetti />
       <header className="flex flex-col items-center gap-3 rounded-2xl bg-success/5 px-6 py-8 text-center">
-        <span className="flex size-16 items-center justify-center rounded-full bg-success text-white">
-          <CircleCheck className="size-9" aria-hidden />
-        </span>
-        <h1 className="text-2xl font-bold text-navy sm:text-3xl">{t('bookingFlow.confirmation.title')}</h1>
+        <SuccessCheck />
+        <h1 className="animate-fade-up text-2xl font-bold text-navy [animation-delay:200ms] sm:text-3xl">{t('bookingFlow.confirmation.title')}</h1>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <p className="text-muted">
             {t('bookingFlow.confirmation.number')}{' '}
@@ -60,7 +61,9 @@ export default function ConfirmationPage() {
         </p>
       </header>
 
-      <BookingInfo booking={booking} />
+      <div data-reveal>
+        <BookingInfo booking={booking} />
+      </div>
 
       <div className="flex flex-wrap justify-center gap-3 print:hidden">
         <Button to="/account/bookings">{t('bookingFlow.confirmation.myBookings')}</Button>

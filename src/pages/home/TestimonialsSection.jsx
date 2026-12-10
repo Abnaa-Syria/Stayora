@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { Trans, useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 import { Highlight, SectionHeading } from '@/components/ui/SectionHeading'
@@ -26,7 +27,16 @@ export function TestimonialsSection() {
   const localize = useLocalize()
   const { data, isPending } = useTestimonials()
   const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const reduced = useReducedMotion()
   const count = data?.length ?? 0
+
+  // Rotates every 6 s; stops while hovered or focused, and when motion is reduced.
+  useEffect(() => {
+    if (reduced || paused || count < 2) return
+    const id = setInterval(() => setIndex((i) => (i + 1) % count), 6000)
+    return () => clearInterval(id)
+  }, [reduced, paused, count])
   const go = (step) => setIndex((i) => (i + step + count) % count)
   const item = data?.[index]
 
@@ -38,7 +48,16 @@ export function TestimonialsSection() {
       <div className="container-site flex flex-col items-center gap-24">
         <SectionHeading align="center" eyebrow={t('home.testimonials.eyebrow')} title={<Trans i18nKey="home.testimonials.title" components={{ hl: <Highlight /> }} />} />
 
-        <div className="flex w-full max-w-[680px] items-center gap-3 sm:gap-6" aria-roledescription="carousel" aria-label={t('home.testimonials.eyebrow')}>
+        <div
+          data-reveal
+          className="flex w-full max-w-[680px] items-center gap-3 sm:gap-6"
+          aria-roledescription="carousel"
+          aria-label={t('home.testimonials.eyebrow')}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
           <button type="button" className={cn(arrow, 'max-sm:hidden')} onClick={() => go(-1)} disabled={!count} aria-label={t('common.previous')}>
             <ChevronLeft className="size-5 rtl:-scale-x-100" aria-hidden />
           </button>
@@ -51,7 +70,7 @@ export function TestimonialsSection() {
                 <Skeleton className="h-4 w-2/3" />
               </>
             ) : (
-              <>
+              <div key={index} className="flex animate-fade-in flex-col items-center gap-4">
                 <Avatar src={item.avatar} name={localize(item.name)} />
                 <Quote className="absolute start-6 top-20 size-12 -scale-x-100 fill-line-strong text-line-strong sm:start-10 rtl:scale-x-100" aria-hidden />
                 <blockquote className="relative text-base leading-relaxed tracking-[0.05em] text-navy rtl:tracking-normal">
@@ -60,7 +79,7 @@ export function TestimonialsSection() {
                 <figcaption className="text-lg font-bold text-navy">
                   {localize(item.name)} <span className="font-normal text-muted">· {localize(item.role)}</span>
                 </figcaption>
-              </>
+              </div>
             )}
           </figure>
 

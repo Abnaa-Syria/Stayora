@@ -42,9 +42,9 @@ export function FavoriteButton({ hotelId, className }) {
       onClick={onClick}
       aria-pressed={saved}
       aria-label={t(saved ? 'hotel.removeFavorite' : 'hotel.addFavorite')}
-      className={cn('flex size-9 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm hover:bg-black/35', className)}
+      className={cn('flex size-9 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm transition-[background-color,scale] hover:scale-110 hover:bg-black/35 active:scale-90', className)}
     >
-      <Heart className={cn('size-5', saved && 'fill-danger text-danger')} aria-hidden />
+      <Heart key={saved ? 'on' : 'off'} className={cn('size-5 transition-colors', saved && 'animate-heart-pop fill-danger text-danger')} aria-hidden />
     </button>
   )
 }
@@ -58,7 +58,10 @@ export function HotelCard({ hotel, search = '', note }) {
   const name = localize(hotel.name)
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_0_24px_rgba(15,106,229,0.16)]">
+    <article
+      data-reveal
+      className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_0_24px_rgba(15,106,229,0.16)] transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(15,106,229,0.24)]"
+    >
       <div className="relative h-56 overflow-hidden rounded-t-[20px] sm:h-[268px]">
         <img
           src={hotel.image}

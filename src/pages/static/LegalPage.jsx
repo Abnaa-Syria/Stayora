@@ -41,7 +41,7 @@ export default function LegalPage() {
             {t('legal.draft')}
           </p>
           {doc.sections.map((s, i) => (
-            <section key={s.id} id={s.id} className="scroll-mt-24">
+            <section key={s.id} id={s.id} data-reveal className="scroll-mt-24">
               <h2 className="text-2xl font-bold text-navy">
                 {i + 1}. {localize(s.title)}
               </h2>

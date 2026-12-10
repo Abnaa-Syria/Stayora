@@ -49,8 +49,9 @@ export function AddOnCard({ item, selection, guests, onAdd, onChange, onRemove, 
 
   return (
     <li
+      data-reveal
       className={cn(
-        'flex flex-col gap-4 rounded-2xl border bg-white p-5 transition-colors',
+        'flex flex-col gap-4 rounded-2xl border bg-white p-5 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5',
         added ? 'border-primary shadow-[0_0_0_1px_var(--color-primary)]' : 'border-line',
       )}
     >

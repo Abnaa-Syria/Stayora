@@ -83,7 +83,8 @@
     "clear": "Clear",
     "done": "Done",
     "close": "Close",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "backToTop": "Back to top"
   },
   "search": {
     "where": "Where are you going?",
@@ -146,7 +147,13 @@
       "body": "Book hotels with clear prices, exclusive offers and a simple booking experience. Unique stays and unforgettable trips, all in one place.",
       "featuredName": "Sharm El Sheikh",
       "featuredCountry": "Egypt",
-      "featuredText": "Breathtaking stays for unforgettable moments."
+      "featuredText": "Breathtaking stays for unforgettable moments.",
+      "rotating": [
+        "Stay",
+        "Escape",
+        "Getaway",
+        "Retreat"
+      ]
     },
     "trust": {
       "handpicked": {
@@ -223,7 +230,8 @@
   "trending": {
     "eyebrow": "Popular destinations",
     "title": "Trending <hl>Destinations</hl>",
-    "description": "The places our travelers book most this month"
+    "description": "The places our travelers book most this month",
+    "explore": "Explore stays"
   },
   "vibes": {
     "beach": "Beaches & Relaxation",
@@ -863,6 +871,12 @@
       "title": "Start planning your trip",
       "text": "Find a stay that fits your plans and your budget.",
       "button": "Find hotels"
+    },
+    "stats": {
+      "label": "Stayora in numbers",
+      "hotels": "Handpicked hotels",
+      "destinations": "Destinations",
+      "discount": "Member discount"
     }
   },
   "contact": {

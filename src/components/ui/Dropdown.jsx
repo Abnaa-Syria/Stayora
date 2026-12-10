@@ -33,7 +33,7 @@ export function Dropdown({ trigger, label, items, align = 'end', className, menu
           id={menuId}
           role="menu"
           className={cn(
-            'absolute top-full z-50 mt-3 min-w-44 overflow-hidden rounded-xl border border-line bg-white py-1 text-navy shadow-pop',
+            'absolute top-full z-50 mt-3 min-w-44 origin-top animate-pop-in overflow-hidden rounded-xl border border-line bg-white py-1 text-navy shadow-pop',
             align === 'end' ? 'end-0' : 'start-0',
             menuClassName,
           )}

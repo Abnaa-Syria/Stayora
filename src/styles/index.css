@@ -26,6 +26,88 @@
   --shadow-pop: 0 12px 40px rgb(7 31 69 / 0.16);
 
   --container-site: 1280px;
+
+  /* Motion: one easing for the whole site, entrances slightly springy. */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-fade-up: fade-up 0.8s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-page-in: page-in 0.45s var(--ease-out-soft) both;
+  --animate-kenburns: kenburns 14s var(--ease-out-soft) both;
+  --animate-heart-pop: heart-pop 0.45s var(--ease-spring);
+  --animate-pop-in: pop-in 0.22s var(--ease-out-soft) both;
+  --animate-toast-in: toast-in 0.35s var(--ease-spring) both;
+  --animate-word-in: word-in 0.5s var(--ease-out-soft) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-draw: draw 0.6s 0.25s var(--ease-out-soft) both;
+  --animate-ring: ring 0.6s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @keyframes heart-pop {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes word-in {
+    from { opacity: 0; transform: translateY(0.4em); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes ring {
+    from { opacity: 0.6; transform: scale(0.6); }
+    to { opacity: 0; transform: scale(1.8); }
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes reveal-scale {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes drawer-in {
+    from { transform: translateX(calc(100% * var(--drawer-dir, 1))); }
+    to { transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
 }
 
 @layer base {
@@ -40,6 +122,54 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /*
+   * Scroll entrances: any [data-reveal] element waits hidden until lib/reveal.js marks it [data-shown]
+   * as it scrolls into view. data-reveal="scale" grows instead of rising. Only with motion allowed.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal]:not([data-shown]) {
+      opacity: 0;
+    }
+    [data-reveal][data-shown] {
+      animation: reveal 0.75s var(--ease-out-soft) var(--reveal-delay, 0ms) both;
+    }
+    [data-reveal='scale'][data-shown] {
+      animation-name: reveal-scale;
+    }
+
+    dialog[open] {
+      animation: dialog-in 0.28s var(--ease-out-soft);
+    }
+    dialog[open]::backdrop {
+      animation: fade-in 0.28s ease-out;
+    }
+    dialog[data-drawer][open] {
+      animation: drawer-in 0.35s var(--ease-out-soft);
+    }
+    [dir='rtl'] dialog[data-drawer] {
+      --drawer-dir: -1;
+    }
+  }
+
+  /* Motion off: everything appears at once. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media print {
+    [data-reveal] {
+      opacity: 1 !important;
+      animation: none !important;
+    }
   }
 
   /* Prices, dates and phone numbers keep Western digits in both languages. */
@@ -59,7 +189,8 @@
     padding-inline: 1.5rem;
   }
 
-  @media (width >= 80rem) {
+  /* Drop the side padding only once the screen is wider than the content plus margins. */
+  @media (width >= 85rem) {
     padding-inline: 0;
   }
 }
