@@ -26,7 +26,8 @@
     "bookings": "My bookings",
     "favorites": "Favorites",
     "profile": "Profile",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "menu": "Account"
   },
   "footer": {
     "tagline": "Striving for perfection means embracing the journey, not just the goal",
@@ -483,7 +484,8 @@
       "cardName": "Enter the name as it appears on the card.",
       "expiry": "Enter a valid date (MM/YY) that is not in the past.",
       "cvv": "Enter the 3-digit code on the back of the card.",
-      "flightNumber": "Enter a flight number like MS 985."
+      "flightNumber": "Enter a flight number like MS 985.",
+      "birthDate": "Enter a valid date that is not in the future."
     }
   },
   "bookingFlow": {
@@ -641,5 +643,139 @@
       "home": "Back to home",
       "notFound": "We couldn't find this booking."
     }
+  },
+  "favorites": {
+    "added": "Saved to your favorites.",
+    "removed": "Removed from favorites.",
+    "undo": "Undo",
+    "count_one": "{{count}} saved stay",
+    "count_other": "{{count}} saved stays",
+    "empty": {
+      "title": "No favorites yet",
+      "text": "Tap the heart on any hotel to save it here and compare later.",
+      "cta": "Explore hotels"
+    }
+  },
+  "bookings": {
+    "subtitle": "Your trips with Stayora, all in one place.",
+    "tabs": {
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "cancelled": "Cancelled"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "empty": {
+      "upcoming": "No upcoming trips",
+      "past": "No past trips yet",
+      "cancelled": "No cancelled bookings",
+      "text": "When you book a stay, it will show up here.",
+      "cta": "Find a stay"
+    },
+    "card": {
+      "dates": "Dates",
+      "view": "View details",
+      "viewNamed": "View booking at {{name}}",
+      "bookAgain": "Book again",
+      "bookAgainNamed": "Book {{name}} again"
+    },
+    "cancelled": {
+      "title": "Booking cancelled",
+      "on": "Cancelled on",
+      "refund": "Refund",
+      "noRefund": "No refund",
+      "fee": "Cancellation fee: {{amount}}"
+    },
+    "details": {
+      "back": "Back to my bookings",
+      "support": "Contact support",
+      "cancel": "Cancel booking"
+    },
+    "cancel": {
+      "title": "Cancel this booking?",
+      "keep": "Keep booking",
+      "confirm": "Cancel booking",
+      "done": "Your booking was cancelled.",
+      "refund": "Refund to your payment method: {{amount}}",
+      "reason": "Why are you cancelling?",
+      "choose": "Choose a reason",
+      "reasonRequired": "Choose a reason to continue.",
+      "notCancellable": "This booking can no longer be cancelled online. Please contact support.",
+      "free": {
+        "title": "Free cancellation",
+        "text": "You can cancel for free until {{date}}."
+      },
+      "fee": {
+        "title": "A cancellation fee applies",
+        "text": "The free cancellation period ended on {{date}}. The hotel charges one night: {{fee}}."
+      },
+      "nonRefundable": {
+        "title": "This booking is non-refundable",
+        "text": "If you cancel, the full amount of {{fee}} is not refunded."
+      }
+    },
+    "reasons": {
+      "plansChanged": "My plans changed",
+      "foundBetter": "I found a better price",
+      "wrongDetails": "I booked the wrong dates or room",
+      "travelIssue": "Travel restrictions or flight changes",
+      "other": "Another reason"
+    }
+  },
+  "profile": {
+    "subtitle": "Manage your details and how Stayora looks for you.",
+    "personal": "Personal details",
+    "photo": "Profile photo",
+    "uploadPhoto": "Upload photo",
+    "changePhoto": "Change photo",
+    "removePhoto": "Remove",
+    "photoHint": "JPG or PNG, up to 5 MB.",
+    "photoErrors": {
+      "type": "Choose an image file (JPG or PNG).",
+      "size": "This photo is larger than 5 MB."
+    },
+    "nationality": "Nationality",
+    "choose": "Choose",
+    "nationalities": {
+      "sa": "Saudi",
+      "eg": "Egyptian",
+      "ae": "Emirati",
+      "kw": "Kuwaiti",
+      "qa": "Qatari",
+      "bh": "Bahraini",
+      "om": "Omani",
+      "jo": "Jordanian",
+      "other": "Other"
+    },
+    "birthDate": "Date of birth",
+    "verifyNote": "Changing your email or phone number asks for a code sent to the new one.",
+    "preferences": "Preferences",
+    "newsletter": "Send me deals and offers",
+    "newsletterHint": "At most one email a week. Unsubscribe any time.",
+    "discard": "Discard changes",
+    "save": "Save changes",
+    "saved": "Your changes were saved.",
+    "account": "Account",
+    "cancel": "Cancel",
+    "verify": {
+      "title": "Confirm your new contact",
+      "text": "Enter the code we sent to {{contact}}.",
+      "submit": "Verify and save"
+    },
+    "delete": {
+      "button": "Delete account",
+      "title": "Delete your account?",
+      "text": "Your profile and booking history are removed for good. Upcoming bookings stay valid with the hotel.",
+      "confirm": "Delete my account",
+      "done": "Your account was deleted."
+    }
+  },
+  "routeError": {
+    "title": "Something went wrong",
+    "body": "This page could not load. Reload to try again, or go back to the home page.",
+    "reload": "Reload page"
   }
 }

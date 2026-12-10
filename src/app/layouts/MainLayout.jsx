@@ -1,6 +1,7 @@
 import { Outlet, ScrollRestoration } from 'react-router'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { Toaster } from '@/components/ui/Toaster'
 import { useDocumentTitle, useRouteHandle } from '@/app/hooks'
 
 export function MainLayout() {
@@ -15,6 +16,7 @@ export function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <Toaster />
       <ScrollRestoration />
     </div>
   )

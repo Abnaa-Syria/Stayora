@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Dropdown } from '@/components/ui/Dropdown'
 import { MaskIcon } from '@/components/ui/MaskIcon'
 import { usePreferences } from '@/store/preferences'
+import { useSignOut } from '@/features/account/useSignOut'
 import { useAuth } from '@/store/auth'
 import { CURRENCIES, LANGUAGES } from '@/lib/config'
 import { cn } from '@/lib/cn'
@@ -82,7 +83,7 @@ function CurrencyMenu() {
 function useAccountItems() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const signOut = useAuth((s) => s.signOut)
+  const signOut = useSignOut()
   return [
     { key: 'bookings', label: t('account.bookings'), icon: <CalendarCheck className="size-5" />, onSelect: () => navigate('/account/bookings') },
     { key: 'favorites', label: t('account.favorites'), icon: <Heart className="size-5" />, onSelect: () => navigate('/account/favorites') },
@@ -92,10 +93,7 @@ function useAccountItems() {
       label: t('account.signOut'),
       icon: <LogOut className="size-5 rtl:-scale-x-100" />,
       danger: true,
-      onSelect: () => {
-        signOut()
-        navigate('/')
-      },
+      onSelect: () => signOut(),
     },
   ]
 }

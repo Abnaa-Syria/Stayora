@@ -24,3 +24,13 @@ export function newBookingId() {
   } while (taken.has(id))
   return id
 }
+
+export function updateBooking(id, patch) {
+  const list = loadBookings().map((b) => (b.id === id ? { ...b, ...patch } : b))
+  localStorage.setItem(KEY, JSON.stringify(list))
+  return list.find((b) => b.id === id)
+}
+
+export function deleteBookingsOf(userId) {
+  localStorage.setItem(KEY, JSON.stringify(loadBookings().filter((b) => b.userId !== userId)))
+}

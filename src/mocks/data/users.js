@@ -20,3 +20,13 @@ export function findUser(channel, value) {
   const v = channel === 'email' ? value.trim().toLowerCase() : value
   return loadUsers().find((u) => (channel === 'email' ? u.email?.toLowerCase() === v : u.phone === v))
 }
+
+export function updateUser(id, patch) {
+  const users = loadUsers().map((u) => (u.id === id ? { ...u, ...patch } : u))
+  saveUsers(users)
+  return users.find((u) => u.id === id)
+}
+
+export function deleteUser(id) {
+  saveUsers(loadUsers().filter((u) => u.id !== id))
+}

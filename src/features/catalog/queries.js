@@ -51,3 +51,13 @@ export function useSimilarHotels(id) {
     queryFn: ({ signal }) => api(`/hotels/${id}/similar`, { signal }),
   })
 }
+
+/** Cards for saved hotels, in the order given. */
+export function useHotelsByIds(ids) {
+  return useQuery({
+    queryKey: ['hotels', 'lookup', ids],
+    queryFn: ({ signal }) => api('/hotels/lookup', { params: { ids }, signal }),
+    enabled: ids.length > 0,
+    placeholderData: keepPreviousData,
+  })
+}

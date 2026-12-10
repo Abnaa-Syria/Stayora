@@ -32,3 +32,14 @@ export function useBooking(id) {
 export function useBookings() {
   return useQuery({ queryKey: ['bookings'], queryFn: ({ signal }) => api('/bookings', { signal }) })
 }
+
+export function useCancelBooking(id) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (reason) => api(`/bookings/${id}/cancel`, { method: 'POST', body: { reason } }),
+    onSuccess: (booking) => {
+      queryClient.setQueryData(['booking', id], booking)
+      queryClient.invalidateQueries({ queryKey: ['bookings'] })
+    },
+  })
+}

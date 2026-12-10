@@ -1,7 +1,9 @@
 import { createBrowserRouter } from 'react-router'
 import { MainLayout } from './layouts/MainLayout'
 import { AuthLayout } from './layouts/AuthLayout'
+import { AccountLayout } from './layouts/AccountLayout'
 import { RequireAuth } from './RequireAuth'
+import { RouteError } from './RouteError'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 
@@ -30,41 +32,64 @@ export const router = createBrowserRouter([
     Component: MainLayout,
     HydrateFallback: () => null,
     children: [
-      heroPage('/', 'pages.home', () => import('@/pages/HomePage')),
-      heroPage('/destinations', 'pages.destinations', () => import('@/pages/DestinationsPage')),
-      heroPage('/hotels', 'pages.hotels', () => import('@/pages/HotelsPage')),
       {
-        path: '/hotels/:hotelId',
-        handle: { title: 'pages.hotelDetails', dynamicTitle: true },
-        lazy: { Component: async () => (await import('@/pages/HotelDetailsPage')).default },
-      },
-      page('/offers', 'pages.offers'),
-      page('/about', 'pages.about'),
-      page('/contact', 'pages.contact'),
-      page('/terms', 'pages.terms'),
-      page('/privacy', 'pages.privacy'),
-      {
-        Component: RequireAuth,
+        // Errors render inside the layout, so the header and footer stay.
+        ErrorBoundary: RouteError,
         children: [
-          lazyPage('/booking/add-ons', 'pages.addOns', () => import('@/pages/booking/AddOnsPage')),
-          lazyPage('/booking/checkout', 'pages.checkout', () => import('@/pages/booking/CheckoutPage')),
-          lazyPage('/booking/confirmation/:bookingId', 'pages.confirmation', () => import('@/pages/booking/ConfirmationPage')),
-          page('/account/bookings', 'pages.bookings'),
-          page('/account/bookings/:bookingId', 'pages.bookingDetails'),
-          page('/account/favorites', 'pages.favorites'),
-          page('/account/profile', 'pages.profile'),
+          heroPage('/', 'pages.home', () => import('@/pages/HomePage')),
+          heroPage('/destinations', 'pages.destinations', () => import('@/pages/DestinationsPage')),
+          heroPage('/hotels', 'pages.hotels', () => import('@/pages/HotelsPage')),
+          {
+            path: '/hotels/:hotelId',
+            handle: { title: 'pages.hotelDetails', dynamicTitle: true },
+            lazy: { Component: async () => (await import('@/pages/HotelDetailsPage')).default },
+          },
+          page('/offers', 'pages.offers'),
+          page('/about', 'pages.about'),
+          page('/contact', 'pages.contact'),
+          page('/terms', 'pages.terms'),
+          page('/privacy', 'pages.privacy'),
+          {
+            Component: RequireAuth,
+            children: [
+              lazyPage('/booking/add-ons', 'pages.addOns', () => import('@/pages/booking/AddOnsPage')),
+              lazyPage('/booking/checkout', 'pages.checkout', () => import('@/pages/booking/CheckoutPage')),
+              lazyPage('/booking/confirmation/:bookingId', 'pages.confirmation', () => import('@/pages/booking/ConfirmationPage')),
+              lazyPage('/account/bookings/:bookingId', 'pages.bookingDetails', () => import('@/pages/account/BookingDetailsPage')),
+              {
+                Component: AccountLayout,
+                children: [
+                  lazyPage('/account/bookings', 'pages.bookings', () => import('@/pages/account/BookingsPage')),
+                  lazyPage('/account/favorites', 'pages.favorites', () => import('@/pages/account/FavoritesPage')),
+                  lazyPage('/account/profile', 'pages.profile', () => import('@/pages/account/ProfilePage')),
+                ],
+              },
+            ],
+          },
+          { path: '*', Component: NotFoundPage },
         ],
       },
-      { path: '*', Component: NotFoundPage },
     ],
   },
   {
     Component: AuthLayout,
     HydrateFallback: () => null,
     children: [
-      { path: '/login', handle: { title: 'pages.login' }, lazy: { Component: async () => (await import('@/pages/auth/LoginPage')).default } },
-      { path: '/register', handle: { title: 'pages.register' }, lazy: { Component: async () => (await import('@/pages/auth/RegisterPage')).default } },
-      { path: '/verify', handle: { title: 'pages.verify' }, lazy: { Component: async () => (await import('@/pages/auth/VerifyPage')).default } },
+      {
+        path: '/login',
+        handle: { title: 'pages.login' },
+        lazy: { Component: async () => (await import('@/pages/auth/LoginPage')).default },
+      },
+      {
+        path: '/register',
+        handle: { title: 'pages.register' },
+        lazy: { Component: async () => (await import('@/pages/auth/RegisterPage')).default },
+      },
+      {
+        path: '/verify',
+        handle: { title: 'pages.verify' },
+        lazy: { Component: async () => (await import('@/pages/auth/VerifyPage')).default },
+      },
     ],
   },
 ])

@@ -7,6 +7,7 @@ import { useLocalize } from '@/i18n/useLocalize'
 import { useMoney } from '@/hooks/useMoney'
 import { useFavorites } from '@/store/favorites'
 import { useIsSignedIn } from '@/store/auth'
+import { toast } from '@/store/toast'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/cn'
 
@@ -19,13 +20,20 @@ export function FavoriteButton({ hotelId, className }) {
   const location = useLocation()
   const saved = useFavorites((s) => s.ids.includes(hotelId))
   const toggle = useFavorites((s) => s.toggle)
+  const restore = useFavorites((s) => s.restore)
 
   const onClick = () => {
     if (!signedIn) {
       navigate(`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`)
       return
     }
+    const index = useFavorites.getState().ids.indexOf(hotelId)
     toggle(hotelId)
+    if (index >= 0) {
+      toast({ message: t('favorites.removed'), duration: 5000, action: { label: t('favorites.undo'), onClick: () => restore(hotelId, index) } })
+    } else {
+      toast({ message: t('favorites.added'), tone: 'success' })
+    }
   }
 
   return (

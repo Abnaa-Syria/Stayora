@@ -4,8 +4,9 @@ import { HOTELS_PAGE_SIZE, MOCK_OTP, PRICING } from '@/lib/config'
 import { nightsBetween, toIsoDate } from '@/lib/format'
 import { calculatePricing } from '@/lib/pricing'
 import { addOnsFor } from './data/addOns'
-import { loadBookings, newBookingId, saveBooking } from './data/bookings'
-import { findUser, loadUsers, saveUsers } from './data/users'
+import { cancellationTerms } from '@/lib/cancellation'
+import { deleteBookingsOf, loadBookings, newBookingId, saveBooking, updateBooking } from './data/bookings'
+import { deleteUser, findUser, loadUsers, saveUsers, updateUser } from './data/users'
 import { destinations } from './data/destinations'
 import { hotels, minPriceOf, originalMinPriceOf, roomPrice } from './data/hotels'
 import { reviewsFor, scoresFor } from './data/reviews'
@@ -93,13 +94,43 @@ const fail = (status, code, message = code) => HttpResponse.json({ code, message
 /** Test card that is always declined, to try the payment error state. */
 const DECLINED_CARD = '4000000000000002'
 
-/**
- * Builds a booking the way the backend would: prices come from the hotel data, never from the client.
- * Returns { error } with an HTTP status and code when the request can't be booked.
- */
+/** Prices and snapshots a booking the way the backend would: prices come from the hotel data, never from the client. */
+function buildBooking({ hotel, room, stay, addOns = [], payment, guest, userId, createdAt = new Date() }) {
+  const d = destinationBySlug[hotel.destination]
+  const catalog = Object.fromEntries(addOnsFor(hotel, d).flatMap((g) => g.items.map((a) => [a.id, a])))
+  const guests = stay.adults + stay.children
+  const chosen = addOns
+    .filter((a) => catalog[a.id])
+    .map((a) => {
+      const item = catalog[a.id]
+      const quantity = item.unit === 'trip' ? undefined : Math.min(guests, Math.max(1, a.quantity ?? guests))
+      return { ...item, quantity, details: item.needsFlight ? (a.details ?? null) : undefined }
+    })
+  const price = roomPrice(hotel, room)
+  const pricing = calculatePricing({ pricePerNight: price, ...stay, guests, addOns: chosen, isMember: true })
+
+  return {
+    id: newBookingId(),
+    userId,
+    status: 'confirmed',
+    createdAt: createdAt.toISOString(),
+    hotel: { ...hotelCard(hotel), checkIn: hotel.checkIn, checkOut: hotel.checkOut },
+    room: { id: room.id, name: room.name, image: room.image, price, freeCancellationHours: room.freeCancellationHours, payAtProperty: room.payAtProperty },
+    stay,
+    addOns: chosen.map((a, i) => ({ id: a.id, icon: a.icon, title: a.title, unit: a.unit, price: a.price, people: a.quantity ?? null, details: a.details ?? null, amount: pricing.addOnLines[i].amount })),
+    pricing: { ...pricing, addOnLines: undefined, taxRate: PRICING.taxRate, discountRate: PRICING.memberDiscountRate },
+    payment: {
+      method: payment.method,
+      status: payment.method === 'payAtProperty' ? 'due' : 'paid',
+      ...(payment.method === 'card' && { brand: payment.card.brand, last4: payment.card.number.slice(-4) }),
+    },
+    guest,
+  }
+}
+
+/** Checks a booking request. Returns { booking } or { error: [status, code] }. */
 function createBooking(body, userId) {
-  const index = hotels.findIndex((h) => h.id === body.hotelId)
-  const hotel = hotels[index]
+  const hotel = hotels.find((h) => h.id === body.hotelId)
   const room = hotel?.rooms.find((r) => r.id === body.roomId)
   if (!room) return { error: [404, 'NOT_FOUND'] }
 
@@ -108,45 +139,67 @@ function createBooking(body, userId) {
   if (!checkIn || !checkOut || checkIn < today || nightsBetween(checkIn, checkOut) < 1) return { error: [400, 'INVALID_DATES'] }
   if (adults + children > room.maxGuests * rooms) return { error: [409, 'OVER_CAPACITY'] }
   if (rooms > room.available) return { error: [409, 'SOLD_OUT'] }
-  if (payment?.method === 'payAtProperty' && !room.payAtProperty) return { error: [400, 'PAYMENT_METHOD'] }
   if (!['card', 'applePay', 'payAtProperty'].includes(payment?.method)) return { error: [400, 'PAYMENT_METHOD'] }
+  if (payment.method === 'payAtProperty' && !room.payAtProperty) return { error: [400, 'PAYMENT_METHOD'] }
   if (payment.method === 'card' && payment.card?.number === DECLINED_CARD) return { error: [402, 'CARD_DECLINED'] }
 
-  const d = destinationBySlug[hotel.destination]
-  const catalog = Object.fromEntries(addOnsFor(hotel, d).flatMap((g) => g.items.map((a) => [a.id, a])))
-  const guests = adults + children
-  const chosen = (body.addOns ?? [])
-    .filter((a) => catalog[a.id])
-    .map((a) => {
-      const item = catalog[a.id]
-      const quantity = item.unit === 'trip' ? undefined : Math.min(guests, Math.max(1, a.quantity ?? guests))
-      return { ...item, quantity, details: item.needsFlight ? a.details ?? null : undefined }
-    })
-  const price = roomPrice(hotel, room)
-  const pricing = calculatePricing({ pricePerNight: price, checkIn, checkOut, rooms, guests, addOns: chosen, isMember: true })
-
-  return {
-    booking: {
-      id: newBookingId(),
-      userId,
-      status: 'confirmed',
-      createdAt: new Date().toISOString(),
-      hotel: { ...hotelCard(hotel), checkIn: hotel.checkIn, checkOut: hotel.checkOut },
-      room: { id: room.id, name: room.name, image: room.image, price, freeCancellationHours: room.freeCancellationHours, payAtProperty: room.payAtProperty },
-      stay: { checkIn, checkOut, adults, children, rooms },
-      addOns: chosen.map((a, i) => ({ id: a.id, icon: a.icon, title: a.title, unit: a.unit, price: a.price, people: a.quantity ?? null, details: a.details ?? null, amount: pricing.addOnLines[i].amount })),
-      pricing: { ...pricing, addOnLines: undefined, taxRate: PRICING.taxRate, discountRate: PRICING.memberDiscountRate },
-      payment: {
-        method: payment.method,
-        status: payment.method === 'payAtProperty' ? 'due' : 'paid',
-        ...(payment.method === 'card' && { brand: payment.card.brand, last4: payment.card.number.slice(-4) }),
-      },
-      guest,
-    },
-  }
+  const stay = { checkIn, checkOut, adults, children, rooms }
+  return { booking: buildBooking({ hotel, room, stay, addOns: body.addOns, payment, guest, userId }) }
 }
 
-/** Amenity filters; freeCancellation is a room policy, not an amenity. */
+const SEEDED_KEY = 'stayora-mock-bookings-seeded'
+
+/** The demo account starts with a past and a cancelled stay, so every bookings tab has an example. */
+function seedDemoBookings() {
+  if (localStorage.getItem(SEEDED_KEY)) return
+  localStorage.setItem(SEEDED_KEY, '1')
+  const day = (offset) => toIsoDate(new Date(Date.now() + offset * 86_400_000))
+  const guest = { firstName: 'Demo', lastName: 'Traveler', email: 'demo@stayora.com', phone: '+966500000000', requests: null }
+  const past = hotels[6]
+  const cancelled = hotels[11]
+  saveBooking(
+    buildBooking({
+      hotel: past,
+      room: past.rooms[0],
+      stay: { checkIn: day(-40), checkOut: day(-36), adults: 2, children: 0, rooms: 1 },
+      addOns: [{ id: 'late-checkout' }],
+      payment: { method: 'card', card: { number: '4242424242424242', brand: 'visa' } },
+      guest,
+      userId: 'u1',
+      createdAt: new Date(Date.now() - 70 * 86_400_000),
+    }),
+  )
+  const booking = buildBooking({
+    hotel: cancelled,
+    room: cancelled.rooms[0],
+    stay: { checkIn: day(30), checkOut: day(33), adults: 2, children: 1, rooms: 1 },
+    payment: { method: 'applePay' },
+    guest,
+    userId: 'u1',
+    createdAt: new Date(Date.now() - 10 * 86_400_000),
+  })
+  const at = new Date(Date.now() - 8 * 86_400_000)
+  const { kind, fee, refund } = cancellationTerms(booking, at)
+  saveBooking({ ...booking, status: 'cancelled', cancellation: { at: at.toISOString(), reason: 'plansChanged', kind, fee, refund } })
+}
+
+const OFFER_TYPES = ['weekend', 'lastMinute', 'longStay', 'members']
+const OFFER_DAYS = [3, 6, 1, 10, 2, 14, 5, 8]
+
+/** Deals: every discounted hotel, each with a deal type and an end date. Members-only deals are locked for guests. */
+function offersList(signedIn) {
+  return hotels
+    .filter((h) => h.discountPercent)
+    .map((h, i) => ({
+      id: `deal-${h.id}`,
+      type: OFFER_TYPES[i % OFFER_TYPES.length],
+      endsAt: new Date(Date.now() + OFFER_DAYS[i % OFFER_DAYS.length] * 86_400_000).toISOString(),
+      hotel: hotelCard(h),
+    }))
+    .map((o) => (o.type === 'members' && !signedIn ? { ...o, locked: true } : o))
+}
+
+/** Amenity filters;/** Amenity filters; freeCancellation is a room policy, not an amenity. */
 function hasFeature(h, key) {
   if (key === 'freeCancellation') return h.rooms.some((r) => r.freeCancellationHours)
   return h.amenities.includes(key)
@@ -239,6 +292,20 @@ export const handlers = [
     })
   }),
 
+  // Cards for a list of ids, in that order (favorites).
+  http.get(url('/hotels/lookup'), async ({ request }) => {
+    await latency()
+    const ids = new URL(request.url).searchParams.getAll('ids')
+    return HttpResponse.json(ids.map((id) => hotels.find((h) => h.id === id)).filter(Boolean).map(hotelCard))
+  }),
+
+  http.get(url('/offers'), async ({ request }) => {
+    await latency()
+    const type = new URL(request.url).searchParams.get('type')
+    const list = offersList(Boolean(userIdOf(request)))
+    return HttpResponse.json({ items: type && type !== 'all' ? list.filter((o) => o.type === type) : list, counts: count(list, (o) => o.type) })
+  }),
+
   http.get(url('/hotels/:id'), async ({ params }) => {
     await latency()
     const index = hotels.findIndex((h) => h.id === params.id)
@@ -279,7 +346,57 @@ export const handlers = [
     await latency()
     const userId = userIdOf(request)
     if (!userId) return fail(401, 'UNAUTHORIZED')
-    return HttpResponse.json(loadBookings().filter((b) => b.userId === userId))
+    if (userId === 'u1') seedDemoBookings()
+    const list = loadBookings().filter((b) => b.userId === userId)
+    return HttpResponse.json(list.sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
+  }),
+
+  // body: { reason }. Only upcoming, confirmed stays can be cancelled.
+  http.post(url('/bookings/:id/cancel'), async ({ request, params }) => {
+    await latency()
+    const booking = loadBookings().find((b) => b.id === params.id && b.userId === userIdOf(request))
+    if (!booking) return fail(404, 'NOT_FOUND')
+    if (booking.status !== 'confirmed' || booking.stay.checkIn < toIsoDate(new Date())) return fail(409, 'NOT_CANCELLABLE')
+    const { reason } = await request.json()
+    const now = new Date()
+    const { kind, fee, refund } = cancellationTerms(booking, now)
+    return HttpResponse.json(updateBooking(booking.id, { status: 'cancelled', cancellation: { at: now.toISOString(), reason, kind, fee, refund } }))
+  }),
+
+  // Profile. Changing the email or phone needs a code sent to the new value (POST /auth/otp, intent "update").
+  // body: { name, email, phone, nationality, birthDate, avatar, newsletter, code? }
+  http.patch(url('/me'), async ({ request }) => {
+    await latency()
+    const userId = userIdOf(request)
+    const user = loadUsers().find((u) => u.id === userId)
+    if (!user) return fail(401, 'UNAUTHORIZED')
+    const { code, ...patch } = await request.json()
+    const others = loadUsers().filter((u) => u.id !== userId)
+    if (patch.email && others.some((u) => u.email?.toLowerCase() === patch.email.toLowerCase())) return fail(409, 'ACCOUNT_EXISTS')
+    if (patch.phone && others.some((u) => u.phone === patch.phone)) return fail(409, 'ACCOUNT_EXISTS')
+    const emailChanged = Boolean(patch.email) && patch.email.toLowerCase() !== (user.email ?? '').toLowerCase()
+    const phoneChanged = Boolean(patch.phone) && patch.phone !== user.phone
+    const contactChanged = emailChanged || phoneChanged
+    if (contactChanged && !code) return fail(403, 'VERIFY_REQUIRED')
+    if (contactChanged && code !== MOCK_OTP) return fail(400, 'INVALID_CODE')
+    return HttpResponse.json(updateUser(userId, patch))
+  }),
+
+  http.delete(url('/me'), async ({ request }) => {
+    await latency()
+    const userId = userIdOf(request)
+    if (!userId) return fail(401, 'UNAUTHORIZED')
+    deleteBookingsOf(userId)
+    deleteUser(userId)
+    return new HttpResponse(null, { status: 204 })
+  }),
+
+  // body: { name, email, bookingId?, topic, message }
+  http.post(url('/contact'), async ({ request }) => {
+    await latency()
+    const body = await request.json()
+    if (!body.email || (body.message ?? '').trim().length < 20) return fail(400, 'INVALID')
+    return HttpResponse.json({ ticket: `T-${Math.floor(100000 + Math.random() * 900000)}` }, { status: 201 })
   }),
 
   http.get(url('/bookings/:id'), async ({ request, params }) => {
@@ -302,6 +419,8 @@ export const handlers = [
     const user = findUser(channel, value)
     if (intent === 'login' && !user) return HttpResponse.json({ code: 'NO_ACCOUNT', message: 'No account found' }, { status: 404 })
     if (intent === 'register' && user) return HttpResponse.json({ code: 'ACCOUNT_EXISTS', message: 'Account already exists' }, { status: 409 })
+    // Changing the email or phone on the profile: the new value must not belong to someone else.
+    if (intent === 'update' && user && user.id !== userIdOf(request)) return fail(409, 'ACCOUNT_EXISTS')
     return HttpResponse.json({ sent: true, expiresIn: 300 })
   }),
 
